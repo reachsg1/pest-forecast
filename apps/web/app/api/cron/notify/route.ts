@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { getPests, getSpotFile, getSummary } from "@/lib/data";
 import { safeEqual } from "@/lib/auth";
 import { getLast, listSubs, pushEnabled, removeSub, saveLast, vapid, type PushSub } from "@/lib/push";

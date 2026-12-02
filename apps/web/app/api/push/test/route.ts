@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { isAdminRequest } from "@/lib/data";
 import { getSub, pushEnabled, subId, vapid } from "@/lib/push";
 
