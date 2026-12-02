@@ -1,0 +1,212 @@
+{
+  "pest_id": "apple_valsa_canker",
+  "generated": "2026-12-02",
+  "target": "시군구 예찰 조사값 > 0 (발생)",
+  "train_years": "2015-2024",
+  "test_years": "2025-2026",
+  "n_sigungu": 25,
+  "skipped": {
+    "좌표 없음": 52
+  },
+  "substituted": {
+    "n": 58,
+    "n_sigungu": 1,
+    "max_km": 24.8,
+    "pairs": [
+      "충북 보은군 → 충북 옥천군 (24.8km)"
+    ]
+  },
+  "features": [
+    "tavg_14d",
+    "rh_14d",
+    "rain_14d",
+    "rain_days_14d",
+    "lwd_14d",
+    "lwd_30d",
+    "tmin_7d",
+    "rain_days_season",
+    "wet_warm_days_season",
+    "doy",
+    "prev_survey_log"
+  ],
+  "with_history": true,
+  "train": {
+    "n": 645,
+    "positive_rate": 0.153,
+    "auc": {
+      "survey_logit": 0.848,
+      "climatology": 0.591,
+      "default_rule": 0.5,
+      "gbm_reference": 0.997,
+      "persistence": 0.821
+    },
+    "within_round_auc": {
+      "survey_logit": 0.844,
+      "default_rule": 0.5,
+      "persistence": 0.847,
+      "climatology": 0.5
+    },
+    "brier": {
+      "survey_logit": 0.0867,
+      "climatology": 0.1279,
+      "gbm_reference": 0.0229,
+      "constant_rate": 0.1299
+    }
+  },
+  "test": {
+    "n": 437,
+    "positive_rate": 0.217,
+    "auc": {
+      "survey_logit": 0.794,
+      "climatology": 0.592,
+      "default_rule": 0.5,
+      "gbm_reference": 0.792,
+      "persistence": 0.78
+    },
+    "within_round_auc": {
+      "survey_logit": 0.713,
+      "default_rule": 0.5,
+      "persistence": 0.796,
+      "climatology": 0.5
+    },
+    "brier": {
+      "survey_logit": 0.1323,
+      "climatology": 0.1711,
+      "gbm_reference": 0.1324,
+      "constant_rate": 0.1742
+    }
+  },
+  "test_by_year": {
+    "2025": {
+      "n": 197,
+      "positive_rate": 0.162,
+      "auc": {
+        "survey_logit": 0.702,
+        "climatology": 0.628,
+        "default_rule": 0.5,
+        "gbm_reference": 0.751,
+        "persistence": 0.712
+      },
+      "within_round_auc": {
+        "survey_logit": 0.597,
+        "default_rule": 0.5,
+        "persistence": 0.762,
+        "climatology": 0.5
+      },
+      "brier": {
+        "survey_logit": 0.1291,
+        "climatology": 0.133,
+        "gbm_reference": 0.1241,
+        "constant_rate": 0.1361
+      }
+    },
+    "2026": {
+      "n": 240,
+      "positive_rate": 0.263,
+      "auc": {
+        "survey_logit": 0.833,
+        "climatology": 0.577,
+        "default_rule": 0.5,
+        "gbm_reference": 0.808,
+        "persistence": 0.808
+      },
+      "within_round_auc": {
+        "survey_logit": 0.808,
+        "default_rule": 0.5,
+        "persistence": 0.824,
+        "climatology": 0.5
+      },
+      "brier": {
+        "survey_logit": 0.1349,
+        "climatology": 0.2024,
+        "gbm_reference": 0.1392,
+        "constant_rate": 0.2055
+      }
+    }
+  },
+  "params": {
+    "window_days": 150,
+    "bias": -1.8407,
+    "features": [
+      {
+        "name": "tavg_14d",
+        "center": 22.582,
+        "scale": 3.813,
+        "weight": 0.0838
+      },
+      {
+        "name": "rh_14d",
+        "center": 78.104,
+        "scale": 8.835,
+        "weight": 0.3991
+      },
+      {
+        "name": "rain_14d",
+        "center": 93.18,
+        "scale": 93.256,
+        "weight": 0.1763
+      },
+      {
+        "name": "rain_days_14d",
+        "center": 4.445,
+        "scale": 2.466,
+        "weight": -0.2225
+      },
+      {
+        "name": "lwd_14d",
+        "center": 4.834,
+        "scale": 3.365,
+        "weight": -0.1281
+      },
+      {
+        "name": "lwd_30d",
+        "center": 4.697,
+        "scale": 3.077,
+        "weight": -0.0348
+      },
+      {
+        "name": "tmin_7d",
+        "center": 17.754,
+        "scale": 4.8,
+        "weight": -0.2818
+      },
+      {
+        "name": "rain_days_season",
+        "center": 17.642,
+        "scale": 15.629,
+        "weight": -0.2719
+      },
+      {
+        "name": "wet_warm_days_season",
+        "center": 15.158,
+        "scale": 14.74,
+        "weight": -0.1347
+      },
+      {
+        "name": "doy",
+        "center": 199.491,
+        "scale": 45.096,
+        "weight": -0.1137
+      },
+      {
+        "name": "prev_survey_log",
+        "center": 0.069,
+        "scale": 0.288,
+        "weight": 2.0568
+      }
+    ]
+  },
+  "season_profile": {
+    "05-a": 0,
+    "05-b": 0.197,
+    "06-a": 0.188,
+    "06-b": 0.2,
+    "07-a": 0.169,
+    "07-b": 0.188,
+    "08-a": 0.131,
+    "08-b": 0.131,
+    "09-a": 0.117,
+    "09-b": 0.155,
+    "10-a": 0.073
+  }
+}

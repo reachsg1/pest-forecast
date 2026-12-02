@@ -31,9 +31,9 @@ def test_grade_boundaries():
 def test_discover_finds_eight_models():
     models = discover()
     ids = sorted(m.id for m in models)
-    # 병해충 8종 = 기본 모델 8개 + 실제 추가 모델(variants, demo_only 제외)
-    assert len({m.card.pest_id for m in models}) == 8
-    assert sum(1 for m in models if m.is_default) == 8
+    # 병해충 14종(1차 8종 + 2026.12.02. 예찰 학습형 6종) = 기본 모델 14개 + 실제 추가 모델(variants, demo_only 제외)
+    assert len({m.card.pest_id for m in models}) == 14
+    assert sum(1 for m in models if m.is_default) == 14
     # 예찰 학습 모델은 scripts/auto_models.py가 매주 자동으로 늘린다 → 최소 개수만 확인(11-12: 25개)
     assert len(ids) >= 25
     assert "apple_anthracnose" in ids

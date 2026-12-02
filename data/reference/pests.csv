@@ -7,3 +7,9 @@ rice_planthoppers,rice,벼멸구·흰등멸구,"Nilaparvata lugens, Sogatella fu
 pepper_anthracnose,pepper,고추 탄저병,Colletotrichum acutatum / C. scovillei,disease,sick,,6,9
 pepper_phytophthora,pepper,고추 역병,Phytophthora capsici,disease,sick,,6,8
 pepper_oriental_tobacco_budworm,pepper,담배나방,Helicoverpa assulta,insect,insect,,5,10
+apple_marssonina_blotch,apple,사과 갈색무늬병,Marssonina coronaria (Diplocarpon mali),disease,sick,D00000888,4,10
+apple_alternaria_blotch,apple,사과 점무늬낙엽병,Alternaria mali,disease,sick,D00000882,4,10
+apple_white_rot,apple,사과 겹무늬썩음병,Botryosphaeria dothidea,disease,sick,D00000881,4,10
+apple_valsa_canker,apple,사과 부란병,Valsa mali,disease,sick,D00000895,4,10
+apple_peach_fruit_moth,apple,복숭아심식나방,Carposina sasakii,insect,insect,H00000242,4,10
+pepper_virus,pepper,고추 바이러스병,바이러스 복합(CMV·BBWV2·PepMoV·PMMoV·TSWV 등),disease,sick,D00000189,6,9

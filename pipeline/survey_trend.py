@@ -23,6 +23,14 @@ ITEMS: dict[str, tuple[str, str]] = {
     "pepper_oriental_tobacco_budworm": ("담배나방(피해과율)", "피해과율(%)"),
     "apple_anthracnose": ("탄저병(피해과율)", "피해과율(%)"),
     "apple_oriental_fruit_moth": ("복숭아순나방(피해신초율)", "피해신초율(%)"),
+    # 2026.12.02. 추가(사과 2016~·2021~, 노지고추 2015~ 예찰 원자료가 캐시에 있어 학습) — 단위는 NCPMS 항목명의 괄호 그대로
+    "apple_marssonina_blotch": ("갈색무늬병(피해잎율)", "피해잎율(%)"),
+    "apple_alternaria_blotch": ("점무늬낙엽병(피해잎율)", "피해잎율(%)"),
+    "apple_white_rot": ("겹무늬썩음병(피해과율)", "피해과율(%)"),
+    "apple_valsa_canker": ("부란병(피해주율)", "피해주율(%)"),
+    "apple_peach_fruit_moth": ("복숭아심식나방(피해과율)", "피해과율(%)"),
+    # 고추 바이러스 항목명은 원자료가 2015년부터 "노지고추 - 바이러스(병든주율)" — fetch.survey.normalize_item 이 접두어를 뗀다
+    "pepper_virus": ("바이러스(병든주율)", "병든주율(%)"),
     # 벼(논벼 예찰): 발생면적율 = 시군 논 면적 중 발생 면적 비율. 피해율(정도 가중)·감수율(피해율×고정계수)은 같은 조사에서 파생
     # 근거·비교: docs/rice-survey-items.md. 벼멸구류는 날아오는 두 종(벼멸구·흰등멸구) 중 하나라도 발생 = 발생(애멸구 제외)
     "rice_leaf_blast": ("잎도열병(발생면적율)", "발생면적율(%)"),
