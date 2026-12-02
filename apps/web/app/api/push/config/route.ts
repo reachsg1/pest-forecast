@@ -10,6 +10,7 @@ export async function GET() {
   const body: Record<string, unknown> = { enabled, publicKey: enabled ? vapid()?.publicKey : null };
   if (await isAdminRequest()) {
     const e = process.env;
+    body.admin = true; // 내 농장 화면에 시험 발송 버튼을 보여 준다(/api/push/test)
     body.setup = {
       store: kvReady(),
       store_env: e.KV_REST_API_URL && e.KV_REST_API_TOKEN ? "KV_REST_API_*" : e.REDIS_URL ? "REDIS_URL" : e.KV_URL ? "KV_URL" : null,

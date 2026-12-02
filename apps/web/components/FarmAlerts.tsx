@@ -9,7 +9,7 @@ import { Icon } from "./ui";
  * 농장 목록이 바뀌면(추가·삭제) 켜져 있는 동안 자동으로 다시 보낸다. iOS Safari 는 홈 화면에 추가한 뒤에만 구독할 수 있다.
  */
 export type AlertFarm = { name: string; crop: string; lat: number; lon: number; spot_code: string };
-type Config = { enabled: boolean; publicKey: string | null };
+type Config = { enabled: boolean; publicKey: string | null; admin?: boolean };
 type State = "loading" | "off" | "on" | "unsupported" | "denied" | "busy";
 const ON_KEY = "pest-forecast.push.v1";
 
@@ -130,6 +130,20 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
     }
   }, []);
 
+  // 관리자 전용: 이 기기로 시험 알림 하나를 보내 수신을 확인한다(등급 판정과 무관)
+  const sendTest = useCallback(async () => {
+    setMsg("");
+    try {
+      const s = await currentSub();
+      if (!s) return setMsg("이 기기의 구독이 없어요. 알림을 다시 켜 주세요.");
+      const r = await fetch("/api/push/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint }) });
+      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      setMsg(r.ok && j.ok ? "시험 알림을 보냈어요. 잠시 뒤 이 기기에 알림이 뜨는지 확인해 주세요." : (j.error ?? "시험 알림을 보내지 못했어요."));
+    } catch {
+      setMsg("시험 알림을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+    }
+  }, []);
+
   if (!cfg?.enabled || state === "loading") return null;
   const on = state === "on";
   const desc =
@@ -167,6 +181,15 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
       {state === "off" && farms.length === 0 && <p className="mt-2 text-xs text-slate-400">농장을 먼저 등록하면 켤 수 있어요.</p>}
       {msg && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{msg}</p>}
       {on && <p className="mt-2 text-[11px] leading-relaxed text-slate-400">알림을 위해 농장 이름·위치·작물과 이 기기의 알림 구독 정보가 서버에 저장돼요. 끄면 바로 삭제돼요.</p>}
+      {on && cfg.admin && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+          <span className="chip bg-slate-100 text-slate-500">관리자</span>
+          <button type="button" onClick={sendTest} className="btn-secondary btn-sm">
+            시험 알림 보내기
+          </button>
+          <span className="text-[11px] text-slate-400">이 기기로 시험 알림 하나를 보내요. 이용자에게는 보이지 않는 버튼이에요.</span>
+        </div>
+      )}
     </section>
   );
 }
