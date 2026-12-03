@@ -9,12 +9,13 @@
  *
  * 저장 단위는 브라우저의 푸시 구독 하나(= 기기·브라우저 하나). 계정이 아니라 구독 endpoint 의 SHA-256 해시를 id 로 쓴다.
  *   push:sub:<id>   JSON PushSub(구독·농장 — 구독 API 가 씀)      push:subs  SET of id
- *   push:last:<id>  JSON {last, fails}(마지막 알린 등급·연속 실패 수 — 발송 작업만 씀, 90일 뒤 자동 삭제)
+ *   push:last:<id>  JSON {last, weather, fails}(마지막 알린 등급·날씨 알림 보낸 날·연속 실패 수 — 발송 작업만 씀, 90일 뒤 자동 삭제)
  *   두 키를 나눠 발송 작업(최대 60초)과 구독 변경이 서로 덮어쓰지 않게 한다.
- * 저장하는 정보: 구독 endpoint·암호키, 농장 이름·위치·작물·최근접 관측지점, 마지막으로 알린 등급(중복 발송 방지). 다른 개인정보는 없다.
+ * 저장하는 정보: 구독 endpoint·암호키, 농장 이름·위치·작물·최근접 관측지점·날씨 알림 켬 여부, 마지막으로 알린 등급과 날씨 알림을 보낸 날(중복 발송 방지). 다른 개인정보는 없다.
  */
 import { cmd, kvReady, pipeline } from "./kv";
 import type { AlertState, FarmLite } from "./pushRules";
+import type { WeatherSent } from "./weatherRules";
 
 export type PushSub = {
   id: string;
@@ -25,7 +26,7 @@ export type PushSub = {
   updated: string;
 };
 
-export type PushLast = { last: Record<string, AlertState>; fails: number }; // last: `${spot_code}:${crop}:${pest_id}` → 마지막 알림
+export type PushLast = { last: Record<string, AlertState>; weather: WeatherSent; fails: number }; // last: `${spot_code}:${crop}:${pest_id}` → 마지막 알림, weather: spot_code → 날씨 알림 보낸 날
 export const MAX_SUBS = 5000; // 저장소 보호(무료 플랜 기준 넉넉)
 const LAST_TTL = 90 * 86400;
 
@@ -83,9 +84,9 @@ export async function getLast(id: string): Promise<PushLast> {
   const raw = await cmd<string | null>("GET", lastKey(id));
   try {
     const j = raw ? (JSON.parse(raw) as Partial<PushLast>) : {};
-    return { last: j.last ?? {}, fails: j.fails ?? 0 };
+    return { last: j.last ?? {}, weather: j.weather ?? {}, fails: j.fails ?? 0 };
   } catch {
-    return { last: {}, fails: 0 };
+    return { last: {}, weather: {}, fails: 0 };
   }
 }
 

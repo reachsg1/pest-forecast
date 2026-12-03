@@ -19,7 +19,7 @@ const ORDER: Grade[] = ["정상", "예보", "주의보", "경보"];
 export const ALERT_MIN: Grade = "주의보";
 const ACTION: Record<Grade, string> = { 정상: "예찰 유지", 예보: "포장 관찰 강화, 약제 준비", 주의보: "예방 방제를 검토하세요.", 경보: "적기 방제가 필요해요." };
 
-export type FarmLite = { name: string; crop: string; lat: number; lon: number; spot_code: string };
+export type FarmLite = { name: string; crop: string; lat: number; lon: number; spot_code: string; weather?: boolean }; // weather: 매일 날씨 알림(lib/weatherRules) 켬
 export type PestLite = { pest_id: string; name_ko: string; crop: string; crop_ko: string };
 export type Point = { offset: number; index: number | null; grade: Grade | null; date: string };
 export type AlertState = { grade: Grade; date: string };

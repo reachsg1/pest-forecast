@@ -4,9 +4,9 @@ import type { FarmLite } from "@/lib/pushRules";
 
 /**
  * 내 농장 알림 구독(로그인이 켜져 있으면 미들웨어가 쿠키를 요구한다).
- *   POST   { subscription: PushSubscriptionJSON, farms: FarmLite[] }  — 새 구독 저장 또는 농장 목록 갱신
+ *   POST   { subscription: PushSubscriptionJSON, farms: FarmLite[] }  — 새 구독 저장 또는 농장 목록 갱신(farms[].weather = 매일 날씨 알림 켬)
  *   DELETE { endpoint }                                              — 구독 삭제(알림 끄기)
- * 저장되는 것은 구독 endpoint·암호키와 농장 이름·위치·작물·최근접 관측지점뿐이다.
+ * 저장되는 것은 구독 endpoint·암호키와 농장 이름·위치·작물·최근접 관측지점·날씨 알림 켬 여부뿐이다.
  */
 const MAX_FARMS = 10;
 // 푸시 서버 호스트 허용 목록(Chrome·Firefox·Edge·Safari·Samsung). 임의 주소를 등록해 서버가 아무 곳에나 요청하게 두지 않는다
@@ -26,7 +26,7 @@ function parseFarms(v: unknown): FarmLite[] | null {
     const lat = Number(f?.lat);
     const lon = Number(f?.lon);
     if (!name || !crop || !spot || !/^[A-Za-z0-9_-]+$/.test(spot) || !/^[a-z_]+$/.test(crop) || !Number.isFinite(lat) || !Number.isFinite(lon) || !inKorea(lat, lon)) return null;
-    out.push({ name, crop, lat: Math.round(lat * 1e4) / 1e4, lon: Math.round(lon * 1e4) / 1e4, spot_code: spot });
+    out.push({ name, crop, lat: Math.round(lat * 1e4) / 1e4, lon: Math.round(lon * 1e4) / 1e4, spot_code: spot, weather: f?.weather === true });
   }
   return out;
 }

@@ -1,17 +1,29 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./ui";
 
 /**
  * 내 농장 위험도 알림(Web Push) 켜기·끄기.
  * 서버(/api/push/config)가 꺼져 있으면 아무것도 그리지 않는다. 켜면 알림 권한 → 서비스 워커(/sw.js) 등록 → 푸시 구독 → 농장 목록과 함께 서버 저장.
  * 농장 목록이 바뀌면(추가·삭제) 켜져 있는 동안 자동으로 다시 보낸다. iOS Safari 는 홈 화면에 추가한 뒤에만 구독할 수 있다.
+ * 매일 날씨 알림: 농장별 켬/끔(이 브라우저에 저장)을 farms[].weather 로 함께 보낸다. 병해충 알림과 독립이며 발송은 /api/cron/notify(lib/weatherRules).
  */
 export type AlertFarm = { name: string; crop: string; lat: number; lon: number; spot_code: string };
 type Config = { enabled: boolean; publicKey: string | null; admin?: boolean };
 type State = "loading" | "off" | "on" | "unsupported" | "denied" | "busy";
 const ON_KEY = "pest-forecast.push.v1";
+const WX_KEY = "pest-forecast.push.weather.v1"; // 날씨 알림을 켠 농장 키 목록
+const farmKey = (f: AlertFarm) => `${f.spot_code}|${f.name}`;
+
+function loadWx(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(WX_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 function toKey(b64: string): Uint8Array<ArrayBuffer> {
   const pad = "=".repeat((4 - (b64.length % 4)) % 4);
@@ -46,7 +58,10 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
   const [cfg, setCfg] = useState<Config | null>(null);
   const [state, setState] = useState<State>("loading");
   const [msg, setMsg] = useState("");
+  const [wxOn, setWxOn] = useState<string[]>([]);
   const lastSent = useRef("");
+  // 서버에 보내는 농장 목록 = 농장 + 날씨 알림 켬 여부
+  const farmsOut = useMemo(() => farms.map((f) => ({ ...f, weather: wxOn.includes(farmKey(f)) })), [farms, wxOn]);
 
   useEffect(() => {
     fetch("/api/push/config")
@@ -54,6 +69,7 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
       .then((c: Config) => {
         setCfg(c);
         if (!c.enabled) return;
+        setWxOn(loadWx());
         if (!supported()) return setState("unsupported");
         if (Notification.permission === "denied") return setState("denied");
         currentSub().then((s) => setState(s && localStorage.getItem(ON_KEY) === "on" ? "on" : "off")).catch(() => setState("off"));
@@ -61,20 +77,28 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
       .catch(() => setCfg({ enabled: false, publicKey: null }));
   }, []);
 
-  // 켜져 있는 동안 농장 목록이 바뀌면 서버의 목록도 맞춘다(같은 내용은 다시 보내지 않음)
+  // 켜져 있는 동안 농장 목록·날씨 알림 설정이 바뀌면 서버의 목록도 맞춘다(같은 내용은 다시 보내지 않음)
   useEffect(() => {
     if (state !== "on") return;
-    const sig = JSON.stringify(farms);
+    const sig = JSON.stringify(farmsOut);
     if (sig === lastSent.current) return;
     currentSub()
       .then(async (s) => {
         if (!s) return setState("off");
-        const err = await send(s, farms);
+        const err = await send(s, farmsOut);
         if (!err) lastSent.current = sig;
         setMsg(err ?? "");
       })
       .catch(() => setMsg("농장 목록을 서버에 반영하지 못했어요. 잠시 뒤 다시 시도해 주세요."));
-  }, [farms, state]);
+  }, [farmsOut, state]);
+
+  const toggleWx = useCallback((k: string) => {
+    setWxOn((prev) => {
+      const next = prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k];
+      localStorage.setItem(WX_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
 
   const enable = useCallback(async () => {
     if (!cfg?.publicKey) return;
@@ -97,20 +121,20 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
         sub = null;
       }
       sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-      const err = await send(sub, farms);
+      const err = await send(sub, farmsOut);
       if (err) {
         setMsg(err);
         setState("off");
         return;
       }
-      lastSent.current = JSON.stringify(farms);
+      lastSent.current = JSON.stringify(farmsOut);
       localStorage.setItem(ON_KEY, "on");
       setState("on");
     } catch {
       setMsg("알림을 켜지 못했어요. 브라우저가 푸시를 지원하는지 확인해 주세요.");
       setState("off");
     }
-  }, [cfg, farms]);
+  }, [cfg, farmsOut]);
 
   const disable = useCallback(async () => {
     setState("busy");
@@ -180,7 +204,37 @@ export default function FarmAlerts({ farms }: { farms: AlertFarm[] }) {
       </div>
       {state === "off" && farms.length === 0 && <p className="mt-2 text-xs text-slate-400">농장을 먼저 등록하면 켤 수 있어요.</p>}
       {msg && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{msg}</p>}
-      {on && <p className="mt-2 text-[11px] leading-relaxed text-slate-400">알림을 위해 농장 이름·위치·작물과 이 기기의 알림 구독 정보가 서버에 저장돼요. 끄면 바로 삭제돼요.</p>}
+      {on && farms.length > 0 && (
+        <div className="mt-3 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-sm font-semibold text-slate-800">매일 날씨 알림</h3>
+            {wxOn.some((k) => farms.some((f) => farmKey(f) === k)) && <span className="chip bg-brand-50 text-brand-700">켜짐</span>}
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-slate-500">켠 농장은 매일 아침 가까운 관측지점의 내일 예보(최저·최고기온, 강수량, 습도)를 한 줄로 보내 드려요. 위험도 알림과는 따로 와요.</p>
+          <ul className="mt-2 divide-y divide-slate-100">
+            {farms.map((f, i) => {
+              const k = farmKey(f);
+              const checked = wxOn.includes(k);
+              return (
+                <li key={`${k}#${i}`} className="flex items-center justify-between gap-3 py-2">
+                  <span className="min-w-0 truncate text-sm text-slate-700">{f.name}</span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={checked}
+                    aria-label={`${f.name} 매일 날씨 알림`}
+                    onClick={() => toggleWx(k)}
+                    className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${checked ? "bg-brand-600" : "bg-slate-200"}`}
+                  >
+                    <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${checked ? "left-[22px]" : "left-0.5"}`} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      {on && <p className="mt-2 text-[11px] leading-relaxed text-slate-400">알림을 위해 농장 이름·위치·작물(날씨 알림 켬 여부 포함)과 이 기기의 알림 구독 정보가 서버에 저장돼요. 끄면 바로 삭제돼요.</p>}
       {on && cfg.admin && (
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
           <span className="chip bg-slate-100 text-slate-500">관리자</span>
