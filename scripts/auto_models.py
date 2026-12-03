@@ -4,7 +4,7 @@
 
 매주 GitHub Actions(model-refresh.yml)가 실행. 병해충마다:
   1) 조건 확인: 예찰 CSV(data/survey)·정확한 조사 항목(pipeline/survey_trend.ITEMS)이 있고,
-     학습 연도(2015~끝난 시즌-2) 3년 이상·시험 연도(끝난 시즌-1~끝난 시즌) 2년 이상·표본 400건 이상
+     학습 연도(첫 조사 연도~끝난 시즌-1) 4년 이상·시험 연도(끝난 시즌 한 해) 1년·표본 400건 이상 — pipeline/service.MIN_YEARS 와 같은 5년
   2) 아직 학습 모델(variants/survey_*)이 없으면 뼈대 생성 → 로지스틱(+직전 예찰) 학습 → RF·XGBoost(+시군 지형)·앙상블 학습·검증
   3) 기본 모델 교체는 안전장치를 통과할 때만: 앙상블 시험 AUC ≥ 0.75 이고 기존 기본(규칙형)보다 0.10 이상 높을 때
 결과 요약을 data/survey/auto_models_report.md 에 남긴다(무엇을 만들었고 무엇을 왜 건너뛰었는지).
@@ -46,9 +46,7 @@ NCPMS = {
 from pipeline.retrain import window  # noqa: E402
 from pipeline.survey_train import _years  # noqa: E402
 
-_TR, _TE = window(date.today())
-TRAIN, TEST = _years(_TR), _years(_TE)  # 끝난 시즌 기준 학습·시험 창(매년 11월 한 해씩 이동)
-MIN_TRAIN_YEARS, MIN_TEST_YEARS, MIN_ROWS = 3, 2, 400
+MIN_TRAIN_YEARS, MIN_TEST_YEARS, MIN_ROWS = 4, 1, 400  # 학습 4년 + 시험 1년 = pipeline/service.MIN_YEARS
 MIN_AUC, MIN_GAIN = 0.75, 0.10
 PY = sys.executable
 
@@ -126,7 +124,8 @@ def main(argv: list[str] | None = None) -> int:
                 lines.append(f"- {pest}: 조사 항목 후보가 {len(cands)}개 {cands[:6]} → 사람 확인 필요(pipeline/survey_trend.ITEMS)")
                 continue
         years, n = survey_stats(pest)
-        ntr, nte = len(years & set(TRAIN)), len(years & set(TEST))
+        _tr, _te = window(date.today(), pest)  # 끝난 시즌 기준 병해충별 학습·시험 창(매년 11월 한 해씩 이동)
+        ntr, nte = len(years & set(_years(_tr))), len(years & set(_years(_te)))
         if ntr < MIN_TRAIN_YEARS or nte < MIN_TEST_YEARS or n < MIN_ROWS:
             lines.append(f"- {pest}: 자료 부족(학습 {ntr}년·시험 {nte}년·{n}건, 기준 {MIN_TRAIN_YEARS}/{MIN_TEST_YEARS}/{MIN_ROWS}) — 백필 대기")
             continue
@@ -139,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
             run(["scripts/scaffold_survey_variants.py", "--pest", pest, "--item", item, "--unit", unit_word,
                  "--kncr", kncr, "--examin", examin, "--predictn", predictn])
             rel = folder.relative_to(ROOT) / "variants" / "survey_hist"
-            yrs = ["--train", _TR, "--test", _TE]
+            yrs = ["--train", _tr, "--test", _te]
             run(["-m", "pipeline.survey_train", "--pest", pest, *yrs, "--with-history", "--export", str(rel)])
             run(["-m", "pipeline.survey_ml", "--pest", pest, *yrs, "--export", "--static", "terrain"])
         except Exception as e:  # noqa: BLE001

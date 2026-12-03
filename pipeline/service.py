@@ -1,7 +1,9 @@
 """서비스 노출 기준 — 예찰로 검증한 정확도가 기준을 넘는 병해충만 일반 화면에 보인다.
 
-기준 1 — 자료 완비: 2015년부터 마지막으로 끝난 시즌(11월부터는 올해)까지 예찰 자료가 한 해도 빠짐없이 있어야 한다
-  (data/survey/ncpms_<pest>_sigungu.csv, 정답 항목 pipeline/survey_trend.ITEMS). 빠진 해가 있으면 제외.
+기준 1 — 자료 완비: 그 병해충의 첫 조사 연도부터 마지막으로 끝난 시즌(11월부터는 올해)까지 예찰 자료가 한 해도 빠짐없이
+  있고, 모두 합쳐 MIN_YEARS(5)년 이상이어야 한다(학습 4년 + 시험 1년). 자료는 data/survey/ncpms_<pest>_sigungu.csv,
+  정답 항목은 pipeline/survey_trend.ITEMS. 첫 조사 연도는 병해충마다 다르다(사과·고추 2015, 배 일부 항목·포도 2021 …).
+  2026.12.03. 결정: 2015 고정 시작에서 병해충별 시작 연도로 바꿈 — 학습은 시작~직전 해, 시험은 마지막 끝난 시즌 한 해(pipeline/retrain.window).
 기준 2 — 정확도(기본 모델의 eval.json, 학습에 쓰지 않은 시험 연도):
 - 예찰 검증(status = survey_evaluated)이 있어야 한다. 규칙형만 있고 예찰로 맞춰 보지 못했으면 '검증 전'.
 - AUC ≥ MIN_AUC (어디가 더 위험한지 가리는 힘)
@@ -19,7 +21,7 @@ from . import config
 
 MIN_AUC = 0.75
 MIN_RECALL = 0.40
-FIRST_YEAR = 2015
+MIN_YEARS = 5  # 첫 조사 연도~끝난 시즌이 이보다 짧으면 서비스하지 않는다(학습 4년 + 시험 1년)
 
 
 def last_season(today: date) -> int:
@@ -38,9 +40,28 @@ def survey_years(pest_id: str) -> frozenset[int]:
         return frozenset(int(r["year"]) for r in combine(csv.DictReader(f), ITEMS[pest_id][0]))
 
 
-def missing_years(pest_id: str, today: date) -> list[int]:
+def first_year(pest_id: str) -> int | None:
+    """그 병해충 예찰의 첫 조사 연도(없으면 None)."""
     have = survey_years(pest_id)
-    return [y for y in range(FIRST_YEAR, last_season(today) + 1) if y not in have]
+    return min(have) if have else None
+
+
+def missing_years(pest_id: str, today: date) -> list[int]:
+    """첫 조사 연도부터 끝난 시즌까지 빠진 해. 예찰이 하나도 없으면 끝난 시즌 한 해만 돌려준다."""
+    have = survey_years(pest_id)
+    last = last_season(today)
+    if not have:
+        return [last]
+    return [y for y in range(min(have), last + 1) if y not in have]
+
+
+def short_history(pest_id: str, today: date) -> int:
+    """첫 조사 연도~끝난 시즌이 MIN_YEARS보다 짧으면 그 햇수, 충분하면 0."""
+    first = first_year(pest_id)
+    if first is None:
+        return 0
+    n = last_season(today) - first + 1
+    return n if n < MIN_YEARS else 0
 
 
 def decide(ev: dict | None, pest_id: str = "", today: date | None = None) -> dict:
@@ -50,6 +71,10 @@ def decide(ev: dict | None, pest_id: str = "", today: date | None = None) -> dic
         if miss:
             span = f"{miss[0]}" if len(miss) == 1 else f"{miss[0]}~{miss[-1]}" if miss == list(range(miss[0], miss[-1] + 1)) else ", ".join(map(str, miss))
             return {"listed": False, "reason": f"예찰 자료 미완비({span}년 없음)", "auc": None, "recall": None, "missing_years": miss}
+        short = short_history(pest_id, today or date.today())
+        if short:
+            return {"listed": False, "reason": f"예찰 자료 {short}년(첫 조사 {first_year(pest_id)}년) — 최소 {MIN_YEARS}년 필요",
+                    "auc": None, "recall": None, "first_year": first_year(pest_id)}
     if ev.get("status") != "survey_evaluated" or not isinstance(ev.get("test"), dict):
         return {"listed": False, "reason": "예찰 검증 전(검증할 예찰 자료가 아직 부족)", "auc": None, "recall": None}
     t = ev["test"]

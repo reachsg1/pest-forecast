@@ -254,11 +254,8 @@ def build_samples(pest: str, train_years: list[int], test_years: list[int], feat
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pest", required=True)
-    from .retrain import window
-
-    _tr, _te = window(date.today())  # 끝난 시즌 기준(11월부터 올해): 학습 2015~N-2, 시험 N-1~N
-    ap.add_argument("--train", default=_tr)
-    ap.add_argument("--test", default=_te)
+    ap.add_argument("--train", default=None, help="기본: 첫 조사 연도~끝난 시즌 전 해(pipeline/retrain.window)")
+    ap.add_argument("--test", default=None, help="기본: 마지막 끝난 시즌 한 해(11월부터 올해)")
     ap.add_argument("--max-km", type=float, default=0.0,
                     help="관측소 없는 시군을 가까운 시군으로 대체할 때 최대 거리(km). 0이면 제한 없음")
     ap.add_argument("--export", default="",
@@ -267,6 +264,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="직전 회차 예찰값(log1p)을 피처로 추가(운영하려면 예찰 실시간 연동 필요)")
     ap.add_argument("--prev-item", default=None, help="직전 회차 입력에 쓸 다른 예찰 항목(survey_ml 과 같음)")
     args = ap.parse_args(argv)
+    from .retrain import window
+
+    _tr, _te = window(date.today(), args.pest)  # 끝난 시즌 기준(11월부터 올해): 학습 첫 조사 연도~N-1, 시험 N
+    args.train, args.test = args.train or _tr, args.test or _te
     feat_names = FEATURES + (["prev_survey_log"] if args.with_history else [])
     train_years, test_years = _years(args.train), _years(args.test)
 

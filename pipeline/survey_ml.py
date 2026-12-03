@@ -111,11 +111,8 @@ def year_cv(make, X, y, years) -> float:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pest", required=True)
-    from .retrain import window
-
-    _tr, _te = window(date.today())  # 끝난 시즌 기준(11월부터 올해): 학습 2015~N-2, 시험 N-1~N
-    ap.add_argument("--train", default=_tr)
-    ap.add_argument("--test", default=_te)
+    ap.add_argument("--train", default=None, help="기본: 첫 조사 연도~끝난 시즌 전 해(pipeline/retrain.window)")
+    ap.add_argument("--test", default=None, help="기본: 마지막 끝난 시즌 한 해(11월부터 올해)")
     ap.add_argument("--export", action="store_true", help="variants(survey_rf/xgb/ens) 파일과 eval.json 갱신")
     ap.add_argument("--static", choices=["none", "terrain"], default="none",
                     help="RF·XGBoost에 정적 피처 추가(terrain = 시군 재배지 지형 sgg_*, pipeline/terrain.py)")
@@ -128,6 +125,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--asos", action="store_true",
                     help="RF·XGBoost에 기상청 ASOS 새 항목(a_*: 일조·일사·강수 지속시간·바람 등, pipeline/asos.py) 추가")
     args = ap.parse_args(argv)
+    from .retrain import window
+
+    _tr, _te = window(date.today(), args.pest)  # 끝난 시즌 기준(11월부터 올해): 학습 첫 조사 연도~N-1, 시험 N
+    args.train, args.test = args.train or _tr, args.test or _te
 
     import joblib
     import numpy as np

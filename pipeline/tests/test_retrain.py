@@ -1,12 +1,24 @@
 from datetime import date
 
-from pipeline import retrain
+from pipeline import retrain, service
 
 
-def test_window_shifts_one_year_after_season_ends():
-    assert retrain.window(date(2026, 11, 23)) == ("2015-2024", "2025-2026")
-    assert retrain.window(date(2027, 6, 1)) == ("2015-2024", "2025-2026")  # 시즌 중엔 그대로
-    assert retrain.window(date(2027, 11, 2)) == ("2015-2025", "2026-2027")
+def test_window_trains_to_last_year_and_tests_the_finished_season():
+    assert retrain.window(date(2026, 11, 23)) == ("2015-2025", "2026-2026")
+    assert retrain.window(date(2027, 6, 1)) == ("2015-2025", "2026-2026")  # 시즌 중엔 그대로
+    assert retrain.window(date(2027, 11, 2)) == ("2015-2026", "2027-2027")
+
+
+def test_window_starts_at_the_pests_first_survey_year(monkeypatch):
+    monkeypatch.setattr(service, "survey_years", lambda pest: frozenset(range(2021, 2027)))
+    assert retrain.window(date(2026, 12, 3), "pear_x") == ("2021-2025", "2026-2026")
+    monkeypatch.setattr(service, "survey_years", lambda pest: frozenset())
+    assert retrain.window(date(2026, 12, 3), "nothing") == ("2015-2025", "2026-2026")  # 예찰 없으면 2015
+
+
+def test_span_text_collapses_single_year():
+    assert retrain.span_text("2021-2025") == "2021~2025"
+    assert retrain.span_text("2026-2026") == "2026"
 
 
 def test_recipe_reads_deployed_model_files(tmp_path):
