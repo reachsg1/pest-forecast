@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { getPests, getSummary } from "@/lib/data";
+import { unitMark } from "@/lib/format";
 import { pestFullName } from "@/lib/grades";
 import { outlook, seasonRecaps } from "@/lib/home";
 import { idxColor, obsColor, p90 } from "@/lib/mapColor";
@@ -70,7 +71,7 @@ export async function todayMap(empty = "rgba(255,255,255,0.08)"): Promise<TodayM
   out.mode = "season";
   out.eyebrow = `${lead.year} 시즌 돌아보기 · NCPMS 예찰`;
   out.title = [`올해 ${name},`, `조사 시군 ${Math.round(lead.sggOcc * 100)}%에서 발생`];
-  out.sub = lead.normal != null ? `평년 ${Math.round(lead.normal * 100)}% · 가장 심했던 곳 ${lead.top[0]?.sigungu.split(" ").slice(1).join(" ")} ${lead.top[0]?.max}%` : "";
+  out.sub = lead.normal != null ? `평년 ${Math.round(lead.normal * 100)}% · 가장 심했던 곳 ${lead.top[0]?.sigungu.split(" ").slice(1).join(" ")} ${lead.top[0]?.max}${unitMark(lead.unit)}` : "";
   out.caption = `${lead.year} ${name} · 시군 예찰 최고값`;
   const v = await read<{ rounds: { date: string; rows: [string, number][] }[] }>(`data/surveyview/${lead.pest_id}.json`);
   if (v) {

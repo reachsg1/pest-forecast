@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { GRADES } from "@/lib/grades";
 import { EMPTY, MAP_H as H, MAP_W as W, ZERO, featurePath, idxColor, obsColor, p90, px, py } from "@/lib/mapColor";
-import { fmtMD } from "@/lib/format";
+import { fmtMD, unitMark } from "@/lib/format";
 import { assignSpots, sggValues, type SggGeo } from "@/lib/sgg";
 import type { RiskFile } from "@/lib/types";
 
@@ -151,7 +151,7 @@ export default function HeroMap(props: HeroMapProps) {
               <li key={t.key} className="flex items-center gap-2">
                 <span className="num grid h-4 w-4 place-items-center rounded-full bg-white text-[10px] font-bold text-slate-900">{k + 1}</span>
                 <span className="font-semibold">{t.key.split(" ").slice(1).join(" ")}</span>
-                <span className="num ml-auto pl-2 text-white/70">{props.mode === "live" ? Math.round(t.v as number) : `${t.v}%`}</span>
+                <span className="num ml-auto pl-2 text-white/70">{props.mode === "live" ? Math.round(t.v as number) : `${t.v}${unitMark(props.unit)}`}</span>
               </li>
             ))}
           </ol>

@@ -81,6 +81,8 @@ export interface PestCard {
   params: Record<string, unknown>;
   ncpms_key: string;
   ncpms_kind: string;
+  /** 예찰 조사 단위("피해과율(%)", "트랩마리수(마리)") — 예찰 항목이 없는 병해충·옛 자료에는 없다 */
+  survey_unit?: string;
   description: string;
   logic: string;
   references: string[];

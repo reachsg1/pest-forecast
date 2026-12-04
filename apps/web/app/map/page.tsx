@@ -15,6 +15,7 @@ export default async function MapPage() {
     crop: p.crop,
     crop_ko: p.crop_ko,
     horizon_days: p.horizon_days,
+    survey_unit: p.survey_unit,
     // 이 병해충에 등록된 모델들(첫 번째 = 기본). 예전 데이터처럼 목록이 없으면 기본 모델 1개로 본다.
     models: (p.models?.map((m) => {
       const t = m.eval?.status === "survey_evaluated" ? m.eval.test : undefined;

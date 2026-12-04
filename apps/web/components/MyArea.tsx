@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import RiskBadge from "./RiskBadge";
+import { pestShortName } from "@/lib/format";
 import { gradeOf, gradeRank } from "@/lib/grades";
 import type { Grade, Spot, SpotFile } from "@/lib/types";
 
@@ -133,7 +134,7 @@ export default function MyArea({ pests }: { pests: PestLite[] }) {
                 .map((r) => (
                   <li key={r.pest.pest_id} className="flex items-center justify-between gap-2 text-sm">
                     <Link href={`/pests/${r.pest.pest_id}`} className="min-w-0 truncate text-white/85 hover:text-white">
-                      <span className="text-white/50">{r.pest.crop_ko}</span> {r.pest.name_ko.replace(r.pest.crop_ko, "").trim() || r.pest.name_ko}
+                      <span className="text-white/50">{r.pest.crop_ko}</span> {pestShortName(r.pest.crop_ko, r.pest.name_ko)}
                     </Link>
                     <span className="flex shrink-0 items-center gap-1.5">
                       {r.peak && gradeRank(r.peak) > gradeRank(r.today) && <span className="num text-[11px] text-amber-200">{r.peakDay}일 뒤 {r.peak}</span>}

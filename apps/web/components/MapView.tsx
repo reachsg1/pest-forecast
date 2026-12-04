@@ -16,7 +16,7 @@ import { fmtDate } from "@/lib/format";
 import { BASEMAP_LAYERS, MAP_STYLE, type Basemap } from "@/lib/mapStyle";
 import { SGG_FILL, SGG_GRADIENT, assignSpots, sggValues, type SggGeo } from "@/lib/sgg";
 
-type PestLite = { pest_id: string; name_ko: string; crop: string; crop_ko: string; horizon_days: number; models: ModelLite[] };
+type PestLite = { pest_id: string; name_ko: string; crop: string; crop_ko: string; horizon_days: number; survey_unit?: string; models: ModelLite[] };
 
 
 function addDays(iso: string, n: number): string {

@@ -8,7 +8,7 @@ import { getPests, getSummary } from "@/lib/data";
 import { GRADES, gradeMeta, pestFullName } from "@/lib/grades";
 import { accuracies, outlook, seasonRecaps } from "@/lib/home";
 import type { Grade, SummaryPest } from "@/lib/types";
-import { fmtDate, fmtMD } from "@/lib/format";
+import { fmtDate, fmtMD, pestShortName, unitMark } from "@/lib/format";
 
 const ALERT: Grade[] = ["주의보", "경보"];
 const alertN = (p: SummaryPest) => ALERT.reduce((a, g) => a + (p.grade_counts[g] ?? 0), 0);
@@ -122,7 +122,7 @@ export default async function HomePage() {
                       <li key={p.pest_id}>
                         <Link href={`/map?crop=${p.crop}&pest=${p.pest_id}`} className="glass-tile inline-flex items-center gap-2 px-3 py-1.5 text-sm">
                           <span className="text-white/55">{p.crop_ko}</span>
-                          <span className="font-semibold">{p.name_ko.replace(p.crop_ko, "").trim() || p.name_ko}</span>
+                          <span className="font-semibold">{pestShortName(p.crop_ko, p.name_ko)}</span>
                           <span className="num text-white/70">{alertN(p)}곳</span>
                         </Link>
                       </li>
@@ -145,7 +145,7 @@ export default async function HomePage() {
                       {lead.vsNormal === "비슷" ? "과 비슷했고" : lead.vsNormal === "높음" ? "보다 높았고" : "보다 낮았고"},{" "}
                     </>
                   )}
-                  가장 심했던 곳은 {lead.top.slice(0, 2).map((t) => `${shortSgg(t.sigungu)}(${t.max}%)`).join(", ")}예요.
+                  가장 심했던 곳은 {lead.top.slice(0, 2).map((t) => `${shortSgg(t.sigungu)}(${t.max}${unitMark(lead.unit)})`).join(", ")}예요.
                 </p>
               </>
             ) : (

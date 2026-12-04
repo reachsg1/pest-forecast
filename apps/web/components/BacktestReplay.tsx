@@ -6,7 +6,7 @@ import type { ColorMode, MapRow } from "./BacktestMap";
 import RiskBadge from "./RiskBadge";
 import { Icon } from "./ui";
 import { gradeOf } from "@/lib/grades";
-import { fmtMD } from "@/lib/format";
+import { LEGACY_UNIT, fmtMD, unitMark } from "@/lib/format";
 
 const BacktestMap = dynamic(() => import("./BacktestMap"), {
   ssr: false,
@@ -32,6 +32,8 @@ type BtRound = {
 type BtFile = {
   pest_id: string;
   target: string;
+  /** 조사 단위("피해과율(%)", "트랩마리수(마리)"). 2026.12.04. 이전 파일에는 없다 — 그때는 모두 비율(%) 항목 */
+  unit?: string;
   threshold_index: number;
   train_years: number[];
   test_years: number[];
@@ -132,6 +134,9 @@ export default function BacktestReplay({ pestId, allModels = false }: { pestId: 
   const round =
     yearRounds.find((r) => r.date === date) ??
     yearRounds[yearRounds.length - 1];
+  // 조사 단위: 파일에 없으면(2026.12.04. 이전 생성) 그때 있던 항목이 모두 비율이라 % 로 본다
+  const unit = file?.unit ?? LEGACY_UNIT;
+  const mark = unitMark(unit);
 
   if (file === undefined)
     return (
@@ -348,7 +353,7 @@ export default function BacktestReplay({ pestId, allModels = false }: { pestId: 
         )}
       </div>
       {view === "map" ? (
-        <BacktestMap rows={mapRows} mode={colorMode} />
+        <BacktestMap rows={mapRows} mode={colorMode} unit={unit} />
       ) : (
         <div className="-mx-3 overflow-x-auto">
           <table className="table-clean">
@@ -384,10 +389,10 @@ export default function BacktestReplay({ pestId, allModels = false }: { pestId: 
                     <td
                       className={`num text-right ${r.actual > 0 ? "font-semibold text-slate-900" : "text-slate-400"}`}
                     >
-                      {r.actual}%
+                      {r.actual}{mark}
                     </td>
                     <td className="num hidden text-right text-slate-400 sm:table-cell">
-                      {r.prev}%
+                      {r.prev}{mark}
                     </td>
                     <td>
                       <span

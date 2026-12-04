@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Icon } from "./ui";
-import { fmtMD } from "@/lib/format";
+import { fmtMD, unitMark, unitName } from "@/lib/format";
 
 type TrendRound = { date: string; n: number; mean: number; occ_rate: number; max: number };
 type TrendYear = {
@@ -79,7 +79,8 @@ export default function YearTrend({ pestId, nameKo }: { pestId: string; nameKo: 
     );
 
   const ys = file.years;
-  const uname = file.unit.replace("(%)", "");
+  const uname = unitName(file.unit);
+  const mark = unitMark(file.unit);
   const last = ys[ys.length - 1];
   const avgSgg = ys.reduce((a, y) => a + y.sgg_occ_rate, 0) / ys.length;
   const worst = ys.reduce((m, y) => (y.mean > m.mean ? y : m), ys[0]);
@@ -104,7 +105,7 @@ export default function YearTrend({ pestId, nameKo }: { pestId: string; nameKo: 
             {ys[0].year}~{last.year}년 평균({pct(avgSgg)})보다 <b>{Math.abs(diff) < 0.03 ? "비슷한 수준" : diff > 0 ? `${pct(diff)}p 많았어요` : `${pct(-diff)}p 적었어요`}</b>
             {Math.abs(diff) < 0.03 ? "이에요" : ""}. 가장 심했던 해는{" "}
             <b className="num">
-              {worst.year}년(평균 {uname} {worst.mean.toFixed(2)}%)
+              {worst.year}년(평균 {uname} {worst.mean.toFixed(2)}{mark})
             </b>
             이에요.
           </>
@@ -162,7 +163,7 @@ export default function YearTrend({ pestId, nameKo }: { pestId: string; nameKo: 
           </ResponsiveContainer>
         </div>
         <p className="mt-1 text-xs text-slate-400">
-          {sel.year}년 정점 {fmtMD(sel.peak_date)} · 많이 발생한 시군 {sel.top_sigungu.length ? sel.top_sigungu.slice(0, 3).map((t) => `${t.sigungu} ${t.max}%`).join(", ") : "없음"}
+          {sel.year}년 정점 {fmtMD(sel.peak_date)} · 많이 발생한 시군 {sel.top_sigungu.length ? sel.top_sigungu.slice(0, 3).map((t) => `${t.sigungu} ${t.max}${mark}`).join(", ") : "없음"}
         </p>
       </div>
 

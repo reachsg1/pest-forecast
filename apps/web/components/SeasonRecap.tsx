@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./ui";
-import { fmtDate, fmtMD } from "@/lib/format";
+import { fmtDate, fmtMD, pestShortName, unitMark } from "@/lib/format";
 import { nextSeasons, overwinter, seasonRecaps, type SeasonRecap } from "@/lib/home";
 import type { PestCard } from "@/lib/types";
 
@@ -69,7 +69,7 @@ function RecapCard({ r, winter, latest }: { r: SeasonRecap; winter: string | nul
             {r.crop_ko}
             {r.year < latest && <span className="num text-amber-700"> · 최근 자료 {r.year}년</span>}
           </p>
-          <h3 className="truncate text-lg font-bold tracking-tight text-slate-900">{r.name_ko.replace(r.crop_ko, "").trim() || r.name_ko}</h3>
+          <h3 className="truncate text-lg font-bold tracking-tight text-slate-900">{pestShortName(r.crop_ko, r.name_ko)}</h3>
         </div>
         {r.vsNormal && <span className={`chip shrink-0 ring-1 ring-inset ${tone}`}>평년보다 {r.vsNormal === "비슷" ? "비슷" : r.vsNormal}</span>}
       </div>
@@ -93,7 +93,7 @@ function RecapCard({ r, winter, latest }: { r: SeasonRecap; winter: string | nul
       <dl className="mt-3 space-y-1.5 px-5 text-xs">
         <div className="flex gap-2">
           <dt className="w-16 shrink-0 text-slate-400">심했던 곳</dt>
-          <dd className="num text-slate-700">{r.top.map((t) => `${shortSgg(t.sigungu)} ${t.max}%`).join(" · ")}</dd>
+          <dd className="num text-slate-700">{r.top.map((t) => `${shortSgg(t.sigungu)} ${t.max}${unitMark(r.unit)}`).join(" · ")}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="w-16 shrink-0 text-slate-400">가장 많던 때</dt>

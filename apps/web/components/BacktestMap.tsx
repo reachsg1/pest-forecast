@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { unitMark, unitName } from "@/lib/format";
 import { GRADES, gradeOf } from "@/lib/grades";
 import { BASEMAP_LAYERS, MAP_STYLE, type Basemap } from "@/lib/mapStyle";
 
@@ -23,6 +24,9 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 export default function BacktestMap({ rows, mode, unit = "조사값" }: { rows: MapRow[]; mode: ColorMode; unit?: string }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MLMap | null>(null);
+  // 값 뒤 단위 표시(%·마리) — 말풍선은 지도를 만들 때 한 번 등록되므로 ref 로 최신 값을 읽는다
+  const markRef = useRef("");
+  markRef.current = unitMark(unit);
   const [ready, setReady] = useState(false);
   const [basemap, setBasemap] = useState<Basemap>("street");
 
@@ -58,7 +62,7 @@ export default function BacktestMap({ rows, mode, unit = "조사값" }: { rows: 
           popup
             .setLngLat(geom.coordinates)
             .setHTML(
-              `<div class="spot-tip-name">${esc(p.name)}</div><div class="spot-tip-grade">예측 ${esc(p.grade)} <b>${p.pred}</b> · 실제 ${p.actual}%</div><div class="spot-tip-grade">${VERDICT_LABEL[p.verdict]}</div>`,
+              `<div class="spot-tip-name">${esc(p.name)}</div><div class="spot-tip-grade">예측 ${esc(p.grade)} <b>${p.pred}</b> · 실제 ${p.actual}${markRef.current}</div><div class="spot-tip-grade">${VERDICT_LABEL[p.verdict]}</div>`,
             )
             .addTo(map);
         });
@@ -139,7 +143,7 @@ export default function BacktestMap({ rows, mode, unit = "조사값" }: { rows: 
                 ))}
             </div>
             <div className="mt-1 flex items-center gap-1">
-              <span className="h-3 w-3 rounded-full border-[3px] border-slate-900 bg-white" /> 굵은 테두리 = 실제 발생({unit} 0 초과)
+              <span className="h-3 w-3 rounded-full border-[3px] border-slate-900 bg-white" /> 굵은 테두리 = 실제 발생({unitName(unit)} 0 초과)
             </div>
           </>
         ) : (

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import AddressSearch, { type GeoHit } from "./AddressSearch";
 import { Icon } from "./ui";
+import { pestShortName } from "@/lib/format";
 import { NA, perfText } from "@/lib/grades";
 import type { Grade, ModelLite } from "@/lib/types";
 
@@ -46,7 +47,7 @@ export default function MapMobileControls(p: Props) {
   const [showModels, setShowModels] = useState(false);
   const cropName = p.crops.find((c) => c.id === p.crop)?.name ?? "";
   // "고추 · 고추 탄저병"처럼 작물 이름이 겹치지 않게 병해충 이름 앞의 작물 이름은 뗀다(홈 화면과 같은 방식)
-  const short = (name: string) => name.replace(cropName, "").trim() || name;
+  const short = (name: string) => pestShortName(cropName, name);
   const model = p.models.find((m) => m.model_id === p.modelId);
   const dayText = p.offset === 0 ? "오늘" : `+${p.offset}일`;
   const barRef = useRef<HTMLButtonElement | null>(null);

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Icon } from "./ui";
-import { fmtMD } from "@/lib/format";
+import { fmtMD, unitMark } from "@/lib/format";
 import { BASEMAP_LAYERS, MAP_STYLE } from "@/lib/mapStyle";
 import type { SggGeo } from "@/lib/sgg";
 
@@ -12,7 +12,7 @@ type View = { pest_id: string; item: string; unit: string; source: string; round
 export type ExplorerPest = { pest_id: string; name_ko: string; crop_ko: string };
 
 const NONE = "#e2e8f0";
-// 조사값(피해율 %) → 색: 0 = 옅은 회색, 0 초과는 로그 눈금으로 노랑→주황→빨강
+// 조사값(피해율 %·트랩 마리 수 등) → 색: 0 = 옅은 회색, 0 초과는 로그 눈금으로 노랑→주황→빨강
 const FILL = [
   "case",
   ["<", ["get", "v"], 0],
@@ -79,7 +79,7 @@ export default function SurveyExplorer({ pests, initial }: { pests: ExplorerPest
         map.on("mousemove", "sv-fill", (e) => {
           const p = e.features?.[0]?.properties as { key: string; v: number } | undefined;
           if (!p) return;
-          popup.setLngLat(e.lngLat).setHTML(`<div class="spot-tip-name">${p.key}</div><div class="spot-tip-grade">${p.v < 0 ? "조사 없음" : `${p.v}%`}</div>`).addTo(map);
+          popup.setLngLat(e.lngLat).setHTML(`<div class="spot-tip-name">${p.key}</div><div class="spot-tip-grade">${p.v < 0 ? "조사 없음" : `${p.v}${markRef.current}`}</div>`).addTo(map);
         });
         map.on("mouseleave", "sv-fill", () => popup.remove());
         mapRef.current = map;
@@ -93,6 +93,10 @@ export default function SurveyExplorer({ pests, initial }: { pests: ExplorerPest
     };
   }, []);
 
+  // 값 뒤 단위 표시(%·마리) — 지도 말풍선은 처음 한 번 등록되므로 ref 로 최신 값을 읽는다
+  const mark = unitMark(view?.unit);
+  const markRef = useRef(mark);
+  markRef.current = mark;
   const years = useMemo(() => (view ? Array.from(new Set(view.rounds.map((r) => Number(r.date.slice(0, 4))))).sort((a, b) => b - a) : []), [view]);
   const yearRounds = useMemo(() => (view ? view.rounds.filter((r) => Number(r.date.slice(0, 4)) === year) : []), [view, year]);
   const round = yearRounds.find((r) => r.date === date) ?? yearRounds[yearRounds.length - 1];
@@ -174,7 +178,7 @@ export default function SurveyExplorer({ pests, initial }: { pests: ExplorerPest
               <span>높음</span>
             </div>
             <div className="mt-1 flex items-center gap-1.5">
-              <span className="h-2.5 w-3 rounded-sm bg-slate-100 ring-1 ring-slate-300" /> 0%(미발생) · 흰 바탕 = 조사 없음
+              <span className="h-2.5 w-3 rounded-sm bg-slate-100 ring-1 ring-slate-300" /> 0{mark}(미발생) · 흰 바탕 = 조사 없음
             </div>
           </div>
         </div>
@@ -182,14 +186,14 @@ export default function SurveyExplorer({ pests, initial }: { pests: ExplorerPest
           <div className="border-b border-slate-100 px-4 py-3">
             <div className="text-sm font-semibold text-slate-800">{round ? `${round.date.slice(0, 4)}.${fmtMD(round.date)} 조사` : "조사 회차 없음"}</div>
             <p className="num mt-0.5 text-xs text-slate-500">
-              조사 {rows.length}개 시군 · 발생 {occ}곳({rows.length ? Math.round((occ / rows.length) * 100) : 0}%) · 평균 {mean.toFixed(2)}%
+              조사 {rows.length}개 시군 · 발생 {occ}곳({rows.length ? Math.round((occ / rows.length) * 100) : 0}%) · 평균 {mean.toFixed(2)}{mark}
             </p>
           </div>
           <ul className="flex-1 divide-y divide-slate-100 overflow-auto text-sm">
             {rows.map(([k, v]) => (
               <li key={k} className="flex items-center justify-between px-4 py-2">
                 <span className={v > 0 ? "text-slate-800" : "text-slate-400"}>{k}</span>
-                <span className={`num ${v > 0 ? "font-semibold text-slate-900" : "text-slate-400"}`}>{v}%</span>
+                <span className={`num ${v > 0 ? "font-semibold text-slate-900" : "text-slate-400"}`}>{v}{mark}</span>
               </li>
             ))}
           </ul>
