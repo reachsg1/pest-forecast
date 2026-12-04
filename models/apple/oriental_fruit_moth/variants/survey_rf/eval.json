@@ -1,49 +1,49 @@
 {
   "model_id": "apple_oriental_fruit_moth__survey_rf",
   "version": "0.1.0",
-  "evaluated_at": "2026-11-23",
+  "evaluated_at": "2026-12-04",
   "status": "survey_evaluated",
   "uses_survey": true,
   "algorithm": "Random Forest",
-  "method": "연도 분리 검증: 학습 2015-2024, 시험 2025-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
+  "method": "연도 분리 검증: 학습 2015-2025, 시험 2026-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
   "n_sigungu": 25,
   "skipped": {
-    "좌표 없음": 176
+    "좌표 없음": 121
   },
   "test": {
-    "n": 437,
-    "positive_rate": 0.254,
+    "n": 240,
+    "positive_rate": 0.225,
     "auc": {
-      "survey_logit": 0.874,
-      "climatology": 0.543,
-      "default_rule": 0.505,
+      "survey_logit": 0.857,
+      "climatology": 0.49,
+      "default_rule": 0.538,
       "persistence": 0.799
     },
     "within_round_auc": {
-      "survey_logit": 0.882,
+      "survey_logit": 0.875,
       "climatology": 0.5,
-      "default_rule": 0.511,
-      "persistence": 0.8
+      "default_rule": 0.528,
+      "persistence": 0.813
     },
     "brier": {
-      "survey_logit": 0.1149,
-      "climatology": 0.2012
+      "survey_logit": 0.1226,
+      "climatology": 0.1949
     },
     "classification": {
       "survey_logit": {
-        "accuracy": 0.844,
-        "precision": 0.687,
-        "recall": 0.712,
-        "f1": 0.699
+        "accuracy": 0.838,
+        "precision": 0.619,
+        "recall": 0.722,
+        "f1": 0.667
       },
       "default_rule": {
-        "accuracy": 0.545,
-        "precision": 0.266,
-        "recall": 0.45,
-        "f1": 0.334
+        "accuracy": 0.575,
+        "precision": 0.26,
+        "recall": 0.481,
+        "f1": 0.338
       },
       "climatology": {
-        "accuracy": 0.746,
+        "accuracy": 0.775,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -51,71 +51,31 @@
     }
   },
   "test_by_year": {
-    "2025": {
-      "n": 197,
-      "positive_rate": 0.289,
-      "auc": {
-        "survey_logit": 0.908,
-        "climatology": 0.594,
-        "default_rule": 0.465,
-        "persistence": 0.807
-      },
-      "within_round_auc": {
-        "survey_logit": 0.916,
-        "climatology": 0.5,
-        "default_rule": 0.49,
-        "persistence": 0.785
-      },
-      "brier": {
-        "survey_logit": 0.1013,
-        "climatology": 0.2065
-      },
-      "classification": {
-        "survey_logit": {
-          "accuracy": 0.863,
-          "precision": 0.8,
-          "recall": 0.702,
-          "f1": 0.748
-        },
-        "default_rule": {
-          "accuracy": 0.508,
-          "precision": 0.273,
-          "recall": 0.421,
-          "f1": 0.331
-        },
-        "climatology": {
-          "accuracy": 0.711,
-          "precision": null,
-          "recall": 0.0,
-          "f1": null
-        }
-      }
-    },
     "2026": {
       "n": 240,
       "positive_rate": 0.225,
       "auc": {
-        "survey_logit": 0.843,
-        "climatology": 0.495,
+        "survey_logit": 0.857,
+        "climatology": 0.49,
         "default_rule": 0.538,
         "persistence": 0.799
       },
       "within_round_auc": {
-        "survey_logit": 0.854,
+        "survey_logit": 0.875,
         "climatology": 0.5,
         "default_rule": 0.528,
         "persistence": 0.813
       },
       "brier": {
-        "survey_logit": 0.126,
-        "climatology": 0.1969
+        "survey_logit": 0.1226,
+        "climatology": 0.1949
       },
       "classification": {
         "survey_logit": {
-          "accuracy": 0.829,
-          "precision": 0.6,
+          "accuracy": 0.838,
+          "precision": 0.619,
           "recall": 0.722,
-          "f1": 0.655
+          "f1": 0.667
         },
         "default_rule": {
           "accuracy": 0.575,
@@ -143,79 +103,79 @@
     "values": [
       {
         "feature": "prev_survey_log",
-        "share": 0.3532
+        "share": 0.3578
       },
       {
         "feature": "sgg_elev_gentle",
-        "share": 0.0642
+        "share": 0.0588
       },
       {
         "feature": "sgg_dist_sea_km_gentle",
-        "share": 0.0516
-      },
-      {
-        "feature": "sgg_northness_mean",
-        "share": 0.0487
+        "share": 0.0502
       },
       {
         "feature": "sgg_relief_5k_mean",
-        "share": 0.0444
-      },
-      {
-        "feature": "sgg_tpi_4k_gentle",
-        "share": 0.0416
-      },
-      {
-        "feature": "rh_14d",
-        "share": 0.0384
-      },
-      {
-        "feature": "lwd_30d",
-        "share": 0.038
-      },
-      {
-        "feature": "lwd_14d",
-        "share": 0.0378
-      },
-      {
-        "feature": "rain_14d",
-        "share": 0.0369
+        "share": 0.0475
       },
       {
         "feature": "tavg_14d",
-        "share": 0.0366
+        "share": 0.0432
+      },
+      {
+        "feature": "sgg_northness_mean",
+        "share": 0.0431
+      },
+      {
+        "feature": "sgg_tpi_4k_gentle",
+        "share": 0.042
       },
       {
         "feature": "tmin_7d",
-        "share": 0.0337
+        "share": 0.0397
+      },
+      {
+        "feature": "lwd_30d",
+        "share": 0.0362
+      },
+      {
+        "feature": "lwd_14d",
+        "share": 0.0355
+      },
+      {
+        "feature": "rh_14d",
+        "share": 0.0348
       },
       {
         "feature": "sgg_steep_share",
-        "share": 0.033
-      },
-      {
-        "feature": "sgg_gentle_share",
-        "share": 0.0323
+        "share": 0.0342
       },
       {
         "feature": "sgg_tpi_1k_gentle",
-        "share": 0.0292
+        "share": 0.0332
       },
       {
-        "feature": "doy",
-        "share": 0.0231
+        "feature": "rain_14d",
+        "share": 0.0329
       },
       {
-        "feature": "wet_warm_days_season",
-        "share": 0.0215
+        "feature": "sgg_gentle_share",
+        "share": 0.0301
       },
       {
         "feature": "rain_days_season",
-        "share": 0.0212
+        "share": 0.0236
+      },
+      {
+        "feature": "wet_warm_days_season",
+        "share": 0.022
+      },
+      {
+        "feature": "doy",
+        "share": 0.0218
       },
       {
         "feature": "rain_days_14d",
-        "share": 0.0146
+        "share": 0.0134
       }
     ]
   }

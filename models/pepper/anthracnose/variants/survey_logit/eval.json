@@ -1,119 +1,79 @@
 {
   "model_id": "pepper_anthracnose__survey_logit",
   "version": "0.1.0",
-  "evaluated_at": "2026-11-23",
+  "evaluated_at": "2026-12-04",
   "status": "survey_evaluated",
   "uses_survey": false,
   "algorithm": "로지스틱 회귀",
-  "method": "연도 분리 검증: 학습 2015-2024, 시험 2025-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
+  "method": "연도 분리 검증: 학습 2015-2025, 시험 2026-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
   "n_sigungu": 72,
   "skipped": {},
   "test": {
-    "n": 912,
-    "positive_rate": 0.249,
+    "n": 469,
+    "positive_rate": 0.264,
     "auc": {
-      "survey_logit": 0.789,
+      "survey_logit": 0.792,
       "climatology": 0.794,
-      "default_rule": 0.517,
-      "persistence": 0.749
+      "default_rule": 0.54,
+      "persistence": 0.738
     },
     "within_round_auc": {
-      "survey_logit": 0.584,
+      "survey_logit": 0.582,
       "climatology": 0.5,
-      "default_rule": 0.411,
-      "persistence": 0.652
+      "default_rule": 0.406,
+      "persistence": 0.638
     },
     "brier": {
-      "survey_logit": 0.1628,
-      "climatology": 0.1613
+      "survey_logit": 0.1613,
+      "climatology": 0.1586
     },
     "classification": {
       "survey_logit": {
-        "accuracy": 0.732,
-        "precision": 0.466,
-        "recall": 0.515,
-        "f1": 0.49
+        "accuracy": 0.729,
+        "precision": 0.485,
+        "recall": 0.395,
+        "f1": 0.436
       },
       "default_rule": {
-        "accuracy": 0.486,
-        "precision": 0.256,
-        "recall": 0.559,
-        "f1": 0.351
+        "accuracy": 0.529,
+        "precision": 0.284,
+        "recall": 0.516,
+        "f1": 0.367
       },
       "climatology": {
-        "accuracy": 0.717,
-        "precision": 0.461,
-        "recall": 0.797,
-        "f1": 0.584
+        "accuracy": 0.729,
+        "precision": 0.493,
+        "recall": 0.798,
+        "f1": 0.609
       }
     }
   },
   "test_by_year": {
-    "2025": {
-      "n": 443,
-      "positive_rate": 0.233,
-      "auc": {
-        "survey_logit": 0.792,
-        "climatology": 0.796,
-        "default_rule": 0.497,
-        "persistence": 0.764
-      },
-      "within_round_auc": {
-        "survey_logit": 0.581,
-        "climatology": 0.5,
-        "default_rule": 0.416,
-        "persistence": 0.666
-      },
-      "brier": {
-        "survey_logit": 0.1633,
-        "climatology": 0.1615
-      },
-      "classification": {
-        "survey_logit": {
-          "accuracy": 0.736,
-          "precision": 0.449,
-          "recall": 0.602,
-          "f1": 0.515
-        },
-        "default_rule": {
-          "accuracy": 0.44,
-          "precision": 0.232,
-          "recall": 0.612,
-          "f1": 0.337
-        },
-        "climatology": {
-          "accuracy": 0.704,
-          "precision": 0.427,
-          "recall": 0.796,
-          "f1": 0.556
-        }
-      }
-    },
     "2026": {
       "n": 469,
       "positive_rate": 0.264,
       "auc": {
-        "survey_logit": 0.793,
+        "survey_logit": 0.792,
         "climatology": 0.794,
         "default_rule": 0.54,
         "persistence": 0.738
       },
       "within_round_auc": {
-        "survey_logit": 0.586,
+        "survey_logit": 0.582,
         "climatology": 0.5,
         "default_rule": 0.406,
         "persistence": 0.638
       },
       "brier": {
-        "survey_logit": 0.1623,
-        "climatology": 0.161
+        "survey_logit": 0.1613,
+        "climatology": 0.1586
       },
       "classification": {
         "survey_logit": {
           "accuracy": 0.729,
-          "precision": 0.487,
-          "recall": 0.444,
-          "f1": 0.464
+          "precision": 0.485,
+          "recall": 0.395,
+          "f1": 0.436
         },
         "default_rule": {
           "accuracy": 0.529,

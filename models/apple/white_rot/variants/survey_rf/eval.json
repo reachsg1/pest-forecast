@@ -1,49 +1,49 @@
 {
   "model_id": "apple_white_rot__survey_rf",
   "version": "0.1.0",
-  "evaluated_at": "2026-12-02",
+  "evaluated_at": "2026-12-04",
   "status": "survey_evaluated",
   "uses_survey": true,
   "algorithm": "Random Forest",
-  "method": "연도 분리 검증: 학습 2015-2024, 시험 2025-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
+  "method": "연도 분리 검증: 학습 2021-2025, 시험 2026-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
   "n_sigungu": 25,
   "skipped": {
-    "좌표 없음": 52
+    "좌표 없음": 32
   },
   "test": {
-    "n": 437,
-    "positive_rate": 0.128,
+    "n": 240,
+    "positive_rate": 0.121,
     "auc": {
-      "survey_logit": 0.862,
-      "climatology": 0.741,
+      "survey_logit": 0.875,
+      "climatology": 0.716,
       "default_rule": 0.5,
-      "persistence": 0.766
+      "persistence": 0.763
     },
     "within_round_auc": {
-      "survey_logit": 0.811,
+      "survey_logit": 0.882,
       "climatology": 0.5,
       "default_rule": 0.5,
-      "persistence": 0.769
+      "persistence": 0.791
     },
     "brier": {
-      "survey_logit": 0.0729,
-      "climatology": 0.1043
+      "survey_logit": 0.0728,
+      "climatology": 0.102
     },
     "classification": {
       "survey_logit": {
-        "accuracy": 0.904,
-        "precision": 0.675,
-        "recall": 0.482,
-        "f1": 0.562
+        "accuracy": 0.908,
+        "precision": 0.684,
+        "recall": 0.448,
+        "f1": 0.542
       },
       "default_rule": {
-        "accuracy": 0.872,
+        "accuracy": 0.879,
         "precision": null,
         "recall": 0.0,
         "f1": null
       },
       "climatology": {
-        "accuracy": 0.872,
+        "accuracy": 0.879,
         "precision": null,
         "recall": 0.0,
         "f1": null
@@ -51,71 +51,31 @@
     }
   },
   "test_by_year": {
-    "2025": {
-      "n": 197,
-      "positive_rate": 0.137,
-      "auc": {
-        "survey_logit": 0.871,
-        "climatology": 0.763,
-        "default_rule": 0.5,
-        "persistence": 0.774
-      },
-      "within_round_auc": {
-        "survey_logit": 0.794,
-        "climatology": 0.5,
-        "default_rule": 0.5,
-        "persistence": 0.744
-      },
-      "brier": {
-        "survey_logit": 0.0716,
-        "climatology": 0.106
-      },
-      "classification": {
-        "survey_logit": {
-          "accuracy": 0.914,
-          "precision": 0.778,
-          "recall": 0.519,
-          "f1": 0.622
-        },
-        "default_rule": {
-          "accuracy": 0.863,
-          "precision": null,
-          "recall": 0.0,
-          "f1": null
-        },
-        "climatology": {
-          "accuracy": 0.863,
-          "precision": null,
-          "recall": 0.0,
-          "f1": null
-        }
-      }
-    },
     "2026": {
       "n": 240,
       "positive_rate": 0.121,
       "auc": {
-        "survey_logit": 0.851,
-        "climatology": 0.722,
+        "survey_logit": 0.875,
+        "climatology": 0.716,
         "default_rule": 0.5,
         "persistence": 0.763
       },
       "within_round_auc": {
-        "survey_logit": 0.826,
+        "survey_logit": 0.882,
         "climatology": 0.5,
         "default_rule": 0.5,
         "persistence": 0.791
       },
       "brier": {
-        "survey_logit": 0.0741,
-        "climatology": 0.1029
+        "survey_logit": 0.0728,
+        "climatology": 0.102
       },
       "classification": {
         "survey_logit": {
-          "accuracy": 0.896,
-          "precision": 0.591,
+          "accuracy": 0.908,
+          "precision": 0.684,
           "recall": 0.448,
-          "f1": 0.51
+          "f1": 0.542
         },
         "default_rule": {
           "accuracy": 0.879,
@@ -143,79 +103,79 @@
     "values": [
       {
         "feature": "prev_survey_log",
-        "share": 0.3608
+        "share": 0.3885
       },
       {
         "feature": "rain_days_season",
-        "share": 0.0923
-      },
-      {
-        "feature": "doy",
-        "share": 0.0713
+        "share": 0.0913
       },
       {
         "feature": "sgg_dist_sea_km_gentle",
-        "share": 0.0626
+        "share": 0.0593
+      },
+      {
+        "feature": "doy",
+        "share": 0.0592
       },
       {
         "feature": "wet_warm_days_season",
-        "share": 0.0489
+        "share": 0.0584
       },
       {
         "feature": "sgg_northness_mean",
-        "share": 0.0469
+        "share": 0.037
       },
       {
         "feature": "sgg_elev_gentle",
-        "share": 0.0387
-      },
-      {
-        "feature": "rh_14d",
-        "share": 0.0344
+        "share": 0.0334
       },
       {
         "feature": "lwd_30d",
-        "share": 0.0337
+        "share": 0.0327
+      },
+      {
+        "feature": "rh_14d",
+        "share": 0.031
       },
       {
         "feature": "sgg_tpi_1k_gentle",
-        "share": 0.0259
-      },
-      {
-        "feature": "sgg_gentle_share",
-        "share": 0.0256
-      },
-      {
-        "feature": "tavg_14d",
-        "share": 0.0239
-      },
-      {
-        "feature": "tmin_7d",
-        "share": 0.0235
+        "share": 0.0258
       },
       {
         "feature": "lwd_14d",
-        "share": 0.023
+        "share": 0.0254
       },
       {
-        "feature": "sgg_tpi_4k_gentle",
-        "share": 0.0215
-      },
-      {
-        "feature": "sgg_relief_5k_mean",
-        "share": 0.0204
-      },
-      {
-        "feature": "sgg_steep_share",
-        "share": 0.0194
+        "feature": "sgg_gentle_share",
+        "share": 0.0235
       },
       {
         "feature": "rain_14d",
-        "share": 0.0176
+        "share": 0.0223
+      },
+      {
+        "feature": "sgg_steep_share",
+        "share": 0.022
+      },
+      {
+        "feature": "tmin_7d",
+        "share": 0.0214
+      },
+      {
+        "feature": "sgg_tpi_4k_gentle",
+        "share": 0.0213
+      },
+      {
+        "feature": "tavg_14d",
+        "share": 0.0207
+      },
+      {
+        "feature": "sgg_relief_5k_mean",
+        "share": 0.0165
       },
       {
         "feature": "rain_days_14d",
-        "share": 0.0095
+        "share": 0.0103
       }
     ]
   }

@@ -21,56 +21,56 @@ label: 로지스틱 회귀(예찰+기상)
 description: 예찰 학습형에 '그 시군의 가장 최근 예찰 조사값'을 더한 모델. 직전 회차에 발생한 시군은 다음에도 발생할 가능성이 높다는
   점을 반영합니다. 지점 시군에 예찰이 없으면 가장 가까운 예찰 시군의 값을 씁니다.
 logic: 기상 피처 10개 + 최근 예찰값 log(1+피해잎율)을 표준화해 가중합 → 로지스틱 확률. 예찰값은 매일 배치 때 NCPMS(SVC51~53)에서
-  올해 회차를 받아, 그날 이전 가장 최근 회차 값을 씁니다(첫 회차 전에는 0). 2025~2026년(학습에 쓰지 않은 해) 검증에서 같은 시기
+  올해 회차를 받아, 그날 이전 가장 최근 회차 값을 씁니다(첫 회차 전에는 0). 2026년(학습에 쓰지 않은 해) 검증에서 같은 시기
   시군 간 변별력이 기상만 쓴 모델보다 크게 높습니다(검증 탭).
 params:
   window_days: 150
-  bias: 0.4625
+  bias: 0.3313
   features:
   - name: tavg_14d
-    center: 22.234
-    scale: 3.898
-    weight: 0.1117
+    center: 21.957
+    scale: 4.186
+    weight: 0.2998
   - name: rh_14d
-    center: 77.138
-    scale: 9.643
-    weight: 0.0122
+    center: 77.359
+    scale: 9.318
+    weight: -0.0275
   - name: rain_14d
-    center: 81.79
-    scale: 88.924
-    weight: 0.0717
+    center: 78.159
+    scale: 84.571
+    weight: 0.0961
   - name: rain_days_14d
-    center: 4.143
-    scale: 2.458
-    weight: 0.0178
+    center: 4.066
+    scale: 2.418
+    weight: -0.0065
   - name: lwd_14d
-    center: 4.949
-    scale: 3.254
-    weight: 0.017
+    center: 4.876
+    scale: 3.246
+    weight: 0.0165
   - name: lwd_30d
-    center: 4.825
-    scale: 2.946
-    weight: -0.1873
+    center: 4.788
+    scale: 2.927
+    weight: -0.123
   - name: tmin_7d
-    center: 17.343
-    scale: 4.904
-    weight: 0.3647
+    center: 16.944
+    scale: 5.15
+    weight: 0.395
   - name: rain_days_season
-    center: 16.068
-    scale: 15.14
-    weight: 0.2612
+    center: 17.27
+    scale: 15.778
+    weight: -0.1687
   - name: wet_warm_days_season
-    center: 13.494
-    scale: 13.969
-    weight: -0.9099
+    center: 14.521
+    scale: 14.359
+    weight: -0.362
   - name: doy
-    center: 197.871
-    scale: 45.294
-    weight: 0.9902
+    center: 202.895
+    scale: 48.466
+    weight: 0.7822
   - name: prev_survey_log
-    center: 0.312
-    scale: 0.609
-    weight: 2.8113
+    center: 0.324
+    scale: 0.626
+    weight: 2.7476
   survey:
     kncr: FT010601
     examin: '01322'
@@ -80,7 +80,7 @@ references:
 - '학습 자료: NCPMS 병해충 예찰 OpenAPI(SVC51~53) 사과 ''갈색무늬병(피해잎율)'' 시군구 조사값 2015~2026 (scripts/fetch_survey.py)'
 - '기상 자료: 국립농업과학원 농업기상 기본 관측데이터 V3(공공데이터포털 15078057) 일자료, 관측지점 상세정보(15073274) 설치 주소로
   같은 시군 관측소를 짝지어 평균 (scripts/fetch_weather_all.py)'
-- '학습·검증 절차: pipeline/survey_train.py — 학습 2015~2024, 시험 2025~2026, 결과 data/survey/eval_apple_marssonina_blotch_survey.json'
+- '학습·검증 절차: pipeline/survey_train.py — 학습 2015~2025, 시험 2026, 결과 data/survey/eval_apple_marssonina_blotch_survey.json'
 - '운영 입력: NCPMS 병해충 예찰 OpenAPI 올해 회차(pipeline/survey_live.py), 지점↔예찰 시군 짝짓기와 가까운 시군
   대체(pipeline/regions.py)'
 owner: ''

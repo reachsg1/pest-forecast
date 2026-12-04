@@ -1,15 +1,15 @@
 {
   "pest_id": "apple_marssonina_blotch",
-  "generated": "2026-12-02",
+  "generated": "2026-12-04",
   "target": "시군구 예찰 조사값 > 0 (발생)",
-  "train_years": "2015-2024",
-  "test_years": "2025-2026",
+  "train_years": "2015-2025",
+  "test_years": "2026-2026",
   "n_sigungu": 25,
   "skipped": {
-    "좌표 없음": 194
+    "좌표 없음": 122
   },
   "substituted": {
-    "n": 86,
+    "n": 92,
     "n_sigungu": 1,
     "max_km": 24.8,
     "pairs": [
@@ -31,182 +31,160 @@
   ],
   "with_history": true,
   "train": {
-    "n": 1298,
-    "positive_rate": 0.461,
+    "n": 1567,
+    "positive_rate": 0.454,
     "auc": {
-      "survey_logit": 0.886,
-      "climatology": 0.772,
+      "survey_logit": 0.885,
+      "climatology": 0.764,
       "default_rule": 0.5,
-      "gbm_reference": 0.975,
-      "persistence": 0.848
+      "gbm_reference": 0.974,
+      "persistence": 0.85
     },
     "within_round_auc": {
       "survey_logit": 0.806,
       "default_rule": 0.5,
-      "persistence": 0.796,
+      "persistence": 0.799,
       "climatology": 0.5
     },
     "brier": {
-      "survey_logit": 0.1315,
-      "climatology": 0.1886,
-      "gbm_reference": 0.0703,
-      "constant_rate": 0.2485
+      "survey_logit": 0.1319,
+      "climatology": 0.1912,
+      "gbm_reference": 0.0721,
+      "constant_rate": 0.2479
     }
   },
   "test": {
-    "n": 437,
-    "positive_rate": 0.35,
+    "n": 240,
+    "positive_rate": 0.321,
     "auc": {
-      "survey_logit": 0.841,
-      "climatology": 0.695,
+      "survey_logit": 0.785,
+      "climatology": 0.627,
       "default_rule": 0.5,
-      "gbm_reference": 0.836,
-      "persistence": 0.837
+      "gbm_reference": 0.788,
+      "persistence": 0.816
     },
     "within_round_auc": {
-      "survey_logit": 0.786,
+      "survey_logit": 0.777,
       "default_rule": 0.5,
       "persistence": 0.789,
       "climatology": 0.5
     },
     "brier": {
-      "survey_logit": 0.1584,
-      "climatology": 0.2252,
-      "gbm_reference": 0.1521,
-      "constant_rate": 0.2399
+      "survey_logit": 0.1801,
+      "climatology": 0.2501,
+      "gbm_reference": 0.1738,
+      "constant_rate": 0.2356
     }
   },
   "test_by_year": {
-    "2025": {
-      "n": 197,
-      "positive_rate": 0.386,
-      "auc": {
-        "survey_logit": 0.901,
-        "climatology": 0.771,
-        "default_rule": 0.5,
-        "gbm_reference": 0.904,
-        "persistence": 0.867
-      },
-      "within_round_auc": {
-        "survey_logit": 0.787,
-        "default_rule": 0.5,
-        "persistence": 0.789,
-        "climatology": 0.5
-      },
-      "brier": {
-        "survey_logit": 0.1249,
-        "climatology": 0.1888,
-        "gbm_reference": 0.1088,
-        "constant_rate": 0.2427
-      }
-    },
     "2026": {
       "n": 240,
       "positive_rate": 0.321,
       "auc": {
-        "survey_logit": 0.789,
+        "survey_logit": 0.785,
         "climatology": 0.627,
         "default_rule": 0.5,
-        "gbm_reference": 0.778,
+        "gbm_reference": 0.788,
         "persistence": 0.816
       },
       "within_round_auc": {
-        "survey_logit": 0.786,
+        "survey_logit": 0.777,
         "default_rule": 0.5,
         "persistence": 0.789,
         "climatology": 0.5
       },
       "brier": {
-        "survey_logit": 0.1859,
-        "climatology": 0.255,
-        "gbm_reference": 0.1876,
-        "constant_rate": 0.2377
+        "survey_logit": 0.1801,
+        "climatology": 0.2501,
+        "gbm_reference": 0.1738,
+        "constant_rate": 0.2356
       }
     }
   },
   "params": {
     "window_days": 150,
-    "bias": 0.4625,
+    "bias": 0.3313,
     "features": [
       {
         "name": "tavg_14d",
-        "center": 22.234,
-        "scale": 3.898,
-        "weight": 0.1117
+        "center": 21.957,
+        "scale": 4.186,
+        "weight": 0.2998
       },
       {
         "name": "rh_14d",
-        "center": 77.138,
-        "scale": 9.643,
-        "weight": 0.0122
+        "center": 77.359,
+        "scale": 9.318,
+        "weight": -0.0275
       },
       {
         "name": "rain_14d",
-        "center": 81.79,
-        "scale": 88.924,
-        "weight": 0.0717
+        "center": 78.159,
+        "scale": 84.571,
+        "weight": 0.0961
       },
       {
         "name": "rain_days_14d",
-        "center": 4.143,
-        "scale": 2.458,
-        "weight": 0.0178
+        "center": 4.066,
+        "scale": 2.418,
+        "weight": -0.0065
       },
       {
         "name": "lwd_14d",
-        "center": 4.949,
-        "scale": 3.254,
-        "weight": 0.017
+        "center": 4.876,
+        "scale": 3.246,
+        "weight": 0.0165
       },
       {
         "name": "lwd_30d",
-        "center": 4.825,
-        "scale": 2.946,
-        "weight": -0.1873
+        "center": 4.788,
+        "scale": 2.927,
+        "weight": -0.123
       },
       {
         "name": "tmin_7d",
-        "center": 17.343,
-        "scale": 4.904,
-        "weight": 0.3647
+        "center": 16.944,
+        "scale": 5.15,
+        "weight": 0.395
       },
       {
         "name": "rain_days_season",
-        "center": 16.068,
-        "scale": 15.14,
-        "weight": 0.2612
+        "center": 17.27,
+        "scale": 15.778,
+        "weight": -0.1687
       },
       {
         "name": "wet_warm_days_season",
-        "center": 13.494,
-        "scale": 13.969,
-        "weight": -0.9099
+        "center": 14.521,
+        "scale": 14.359,
+        "weight": -0.362
       },
       {
         "name": "doy",
-        "center": 197.871,
-        "scale": 45.294,
-        "weight": 0.9902
+        "center": 202.895,
+        "scale": 48.466,
+        "weight": 0.7822
       },
       {
         "name": "prev_survey_log",
-        "center": 0.312,
-        "scale": 0.609,
-        "weight": 2.8113
+        "center": 0.324,
+        "scale": 0.626,
+        "weight": 2.7476
       }
     ]
   },
   "season_profile": {
     "05-a": 0,
-    "05-b": 0.079,
-    "06-a": 0.143,
-    "06-b": 0.338,
-    "07-a": 0.394,
-    "07-b": 0.554,
-    "08-a": 0.647,
-    "08-b": 0.672,
-    "09-a": 0.69,
-    "09-b": 0.741,
-    "10-a": 0.673
+    "05-b": 0.068,
+    "06-a": 0.128,
+    "06-b": 0.303,
+    "07-a": 0.396,
+    "07-b": 0.552,
+    "08-a": 0.644,
+    "08-b": 0.657,
+    "09-a": 0.676,
+    "09-b": 0.723,
+    "10-a": 0.65,
+    "10-b": 0.5
   }
 }
