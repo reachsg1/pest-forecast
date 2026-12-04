@@ -1,0 +1,185 @@
+{
+  "model_id": "rice_bacterial_grain_rot__survey_xgb",
+  "version": "0.1.0",
+  "evaluated_at": "2026-12-04",
+  "status": "survey_evaluated",
+  "uses_survey": true,
+  "algorithm": "XGBoost",
+  "method": "연도 분리 검증: 학습 2015-2025, 시험 2026-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
+  "n_sigungu": 137,
+  "skipped": {
+    "좌표 없음": 497
+  },
+  "test": {
+    "n": 1088,
+    "positive_rate": 0.068,
+    "auc": {
+      "survey_logit": 0.915,
+      "climatology": 0.865,
+      "default_rule": 0.5,
+      "persistence": 0.684
+    },
+    "within_round_auc": {
+      "survey_logit": 0.622,
+      "climatology": 0.5,
+      "default_rule": 0.5,
+      "persistence": 0.563
+    },
+    "brier": {
+      "survey_logit": 0.0437,
+      "climatology": 0.0541
+    },
+    "classification": {
+      "survey_logit": {
+        "accuracy": 0.947,
+        "precision": 0.767,
+        "recall": 0.311,
+        "f1": 0.442
+      },
+      "default_rule": {
+        "accuracy": 0.932,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "climatology": {
+        "accuracy": 0.932,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    }
+  },
+  "test_by_year": {
+    "2026": {
+      "n": 1088,
+      "positive_rate": 0.068,
+      "auc": {
+        "survey_logit": 0.915,
+        "climatology": 0.865,
+        "default_rule": 0.5,
+        "persistence": 0.684
+      },
+      "within_round_auc": {
+        "survey_logit": 0.622,
+        "climatology": 0.5,
+        "default_rule": 0.5,
+        "persistence": 0.563
+      },
+      "brier": {
+        "survey_logit": 0.0437,
+        "climatology": 0.0541
+      },
+      "classification": {
+        "survey_logit": {
+          "accuracy": 0.947,
+          "precision": 0.767,
+          "recall": 0.311,
+          "f1": 0.442
+        },
+        "default_rule": {
+          "accuracy": 0.932,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "climatology": {
+          "accuracy": 0.932,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        }
+      }
+    }
+  },
+  "note": "AUC 1.0=완벽, 0.5=무작위. '같은 회차 변별력'은 같은 조사일의 시군끼리 비교한 AUC로, 계절(시기) 효과를 뺀 성능입니다.",
+  "hyperparams": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5
+  },
+  "importance": {
+    "basis": "gain(XGBoost)",
+    "values": [
+      {
+        "feature": "prev_survey_log",
+        "share": 0.3961
+      },
+      {
+        "feature": "doy",
+        "share": 0.2268
+      },
+      {
+        "feature": "rain_days_season",
+        "share": 0.0738
+      },
+      {
+        "feature": "wet_warm_days_season",
+        "share": 0.056
+      },
+      {
+        "feature": "sgg_dist_sea_km_gentle",
+        "share": 0.0271
+      },
+      {
+        "feature": "sgg_tpi_4k_gentle",
+        "share": 0.0188
+      },
+      {
+        "feature": "sgg_northness_mean",
+        "share": 0.0183
+      },
+      {
+        "feature": "rh_14d",
+        "share": 0.0182
+      },
+      {
+        "feature": "sgg_elev_gentle",
+        "share": 0.0176
+      },
+      {
+        "feature": "sgg_gentle_share",
+        "share": 0.0174
+      },
+      {
+        "feature": "sgg_steep_share",
+        "share": 0.0166
+      },
+      {
+        "feature": "sgg_relief_5k_mean",
+        "share": 0.0164
+      },
+      {
+        "feature": "sgg_tpi_1k_gentle",
+        "share": 0.0161
+      },
+      {
+        "feature": "lwd_14d",
+        "share": 0.016
+      },
+      {
+        "feature": "rain_days_14d",
+        "share": 0.0142
+      },
+      {
+        "feature": "tavg_14d",
+        "share": 0.0138
+      },
+      {
+        "feature": "lwd_30d",
+        "share": 0.0127
+      },
+      {
+        "feature": "tmin_7d",
+        "share": 0.0123
+      },
+      {
+        "feature": "rain_14d",
+        "share": 0.0117
+      }
+    ]
+  }
+}

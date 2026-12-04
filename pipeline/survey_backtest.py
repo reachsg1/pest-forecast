@@ -84,6 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     # 직전 회차 입력 항목: 배포 모델의 params.survey.item 이 정답 항목(ITEMS)과 다르면 그 항목(예: 정답 발생면적율, 입력 피해율)
     from .survey_trend import ITEMS
 
+    unit = ITEMS.get(args.pest, ("", "조사값"))[1]  # 화면 표시 단위("피해과율(%)", "트랩마리수(마리)")
     spec_item = str((rf_p.get("survey") or {}).get("item") or "")
     prev_item = spec_item if spec_item and "(" in spec_item and spec_item != ITEMS.get(args.pest, ("",))[0] else None
     samples, _ = build_samples(args.pest, train_years, test_years, feats, prev_item=prev_item)
@@ -139,7 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     out = {
         "pest_id": args.pest,
         "generated": date.today().isoformat(),
-        "target": "시군구 예찰 피해과율(%) — 0보다 크면 '발생'",
+        "target": f"시군구 예찰 {unit} — 0보다 크면 '발생'",
+        "unit": unit,  # 화면이 값 뒤에 붙일 표시(%·마리)를 여기서 읽는다
         "threshold_index": round(THRESHOLD * 100),
         "train_years": train_years,
         "test_years": test_years,

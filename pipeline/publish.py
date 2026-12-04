@@ -23,6 +23,7 @@ from models._base import GRADES, DailyWeather
 from models._base.registry import LoadedModel
 
 from . import config, service, terrain
+from .survey_trend import ITEMS as SURVEY_ITEMS
 
 log = logging.getLogger(__name__)
 
@@ -116,8 +117,10 @@ def publish(
             if getattr(bc, k, ""):
                 card[k] = getattr(bc, k)
         card["crop_ko"] = CROP_NAMES.get(lm.card.crop, lm.card.crop)
+        if pid in SURVEY_ITEMS:
+            card["survey_unit"] = SURVEY_ITEMS[pid][1]  # 예찰 조사 단위("피해과율(%)", "트랩마리수(마리)") — 화면 표시용
         card["eval"] = lm.eval_summary()
-        card["service"] = service.decide(card["eval"], pid, issued)  # 일반 화면 노출 여부(pipeline/service.py)
+        card["service"] = service.decide_public(card["eval"], pid, issued)  # 일반 화면 노출 여부(pipeline/service.py)
         service_of[pid] = card["service"]
         card["default_model"] = lm.id
         card["models"] = [

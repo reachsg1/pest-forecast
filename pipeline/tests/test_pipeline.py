@@ -87,17 +87,22 @@ def test_multiple_models_per_pest(tmp_path, monkeypatch):
     assert main(["run", "--demo", "--date", "2026-07-15", "--models", "apple_anthracnose"]) == 0
     web = tmp_path / "web"
     pests = json.loads((web / "pests.json").read_text(encoding="utf-8"))
-    assert len(pests) == 1 and pests[0]["default_model"] == "apple_anthracnose"
-    assert [m["model_id"] for m in pests[0]["models"]] == ["apple_anthracnose", "apple_anthracnose__demo_wet"]
+    # 2026.12.04.부터 사과 탄저병의 기본 모델은 예찰 검증 앙상블(default_variant) — 규칙형·데모 비교 모형은 추가 모델로 남는다
+    ens = "apple_anthracnose__survey_ens"
+    assert len(pests) == 1 and pests[0]["default_model"] == ens
+    ids = [m["model_id"] for m in pests[0]["models"]]
+    assert ids[0] == ens and {"apple_anthracnose", "apple_anthracnose__demo_wet"} <= set(ids)
     for mid in ("apple_anthracnose", "apple_anthracnose__demo_wet"):
         doc = json.loads((web / "risk" / "models" / f"{mid}.json").read_text(encoding="utf-8"))
         assert doc["model_id"] == mid and len(doc["spots"]) == 12
     default = json.loads((web / "risk" / "apple_anthracnose.json").read_text(encoding="utf-8"))
-    assert default["model_id"] == "apple_anthracnose"
+    assert default["model_id"] == ens
     summary = json.loads((web / "summary.json").read_text(encoding="utf-8"))
-    assert summary["n_models"] == 1 and summary["n_model_variants"] == 2 and len(summary["pests"]) == 1
+    assert summary["n_models"] == 1 and summary["n_model_variants"] == len(ids) and len(summary["pests"]) == 1
     spot = json.loads((web / "spot" / "DEMO_SUWON.json").read_text(encoding="utf-8"))
-    assert "apple_anthracnose" in spot["series"] and "apple_anthracnose__demo_wet" in spot["series_by_model"]
+    # 지점 series 는 기본 모델(앙상블) 값, 나머지 모델은 series_by_model
+    assert "apple_anthracnose" in spot["series"]
+    assert {"apple_anthracnose", "apple_anthracnose__demo_wet"} <= set(spot["series_by_model"])
 
 
 def test_demo_only_models_excluded_from_live_discovery():
@@ -194,3 +199,23 @@ def test_survey_items_combine_and_match():
     ]
     out = {r["sigungu"]: r["value"] for r in combine(rows, spec)}
     assert out == {"해남군": 3.5, "김해시": 100.0}
+
+
+def test_held_pest_is_published_as_not_listed(tmp_path, monkeypatch):
+    """공개 보류(pipeline/service.HOLD) 병해충은 계산은 하되 pests.json·summary.json 에 listed=false 로 나간다."""
+    monkeypatch.setattr(config, "WEB_DATA_DIR", tmp_path / "web")
+    monkeypatch.setattr(config, "PREDICTIONS_DIR", tmp_path / "pred")
+    monkeypatch.setattr(config, "CACHE_DIR", tmp_path / "cache")
+    from pipeline import service
+    from pipeline.cli import main
+
+    pid = "apple_leaf_miner"
+    assert pid in service.HOLD
+    assert main(["run", "--demo", "--date", "2026-07-15", "--models", pid]) == 0
+    web = tmp_path / "web"
+    card = json.loads((web / "pests.json").read_text(encoding="utf-8"))[0]
+    assert card["pest_id"] == pid and card["service"]["listed"] is False and card["service"]["hold"] is True
+    assert card["service"]["reason"] == service.HOLD[pid] and card["survey_unit"] == "트랩마리수(마리)"
+    summary = json.loads((web / "summary.json").read_text(encoding="utf-8"))
+    assert [p["listed"] for p in summary["pests"] if p["pest_id"] == pid] == [False]
+    assert (web / "risk" / f"{pid}.json").exists()  # 관리자 화면용 계산 결과는 그대로 있다

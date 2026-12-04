@@ -1,0 +1,190 @@
+{
+  "pest_id": "apple_plum_fruit_moth",
+  "generated": "2026-12-04",
+  "target": "시군구 예찰 조사값 > 0 (발생)",
+  "train_years": "2021-2025",
+  "test_years": "2026-2026",
+  "n_sigungu": 25,
+  "skipped": {
+    "좌표 없음": 28
+  },
+  "substituted": {
+    "n": 30,
+    "n_sigungu": 1,
+    "max_km": 24.8,
+    "pairs": [
+      "충북 보은군 → 충북 옥천군 (24.8km)"
+    ]
+  },
+  "features": [
+    "tavg_14d",
+    "rh_14d",
+    "rain_14d",
+    "rain_days_14d",
+    "lwd_14d",
+    "lwd_30d",
+    "tmin_7d",
+    "rain_days_season",
+    "wet_warm_days_season",
+    "doy",
+    "prev_survey_log"
+  ],
+  "with_history": true,
+  "train": {
+    "n": 673,
+    "positive_rate": 0.259,
+    "auc": {
+      "survey_logit": 0.938,
+      "climatology": 0.537,
+      "default_rule": 0.5,
+      "gbm_reference": 0.999,
+      "persistence": 0.894
+    },
+    "within_round_auc": {
+      "survey_logit": 0.899,
+      "default_rule": 0.5,
+      "persistence": 0.891,
+      "climatology": 0.5
+    },
+    "brier": {
+      "survey_logit": 0.0696,
+      "climatology": 0.1907,
+      "gbm_reference": 0.0202,
+      "constant_rate": 0.1917
+    }
+  },
+  "test": {
+    "n": 240,
+    "positive_rate": 0.154,
+    "auc": {
+      "survey_logit": 0.956,
+      "climatology": 0.518,
+      "default_rule": 0.5,
+      "gbm_reference": 0.959,
+      "persistence": 0.913
+    },
+    "within_round_auc": {
+      "survey_logit": 0.935,
+      "default_rule": 0.5,
+      "persistence": 0.923,
+      "climatology": 0.5
+    },
+    "brier": {
+      "survey_logit": 0.0447,
+      "climatology": 0.1427,
+      "gbm_reference": 0.0382,
+      "constant_rate": 0.1413
+    }
+  },
+  "test_by_year": {
+    "2026": {
+      "n": 240,
+      "positive_rate": 0.154,
+      "auc": {
+        "survey_logit": 0.956,
+        "climatology": 0.518,
+        "default_rule": 0.5,
+        "gbm_reference": 0.959,
+        "persistence": 0.913
+      },
+      "within_round_auc": {
+        "survey_logit": 0.935,
+        "default_rule": 0.5,
+        "persistence": 0.923,
+        "climatology": 0.5
+      },
+      "brier": {
+        "survey_logit": 0.0447,
+        "climatology": 0.1427,
+        "gbm_reference": 0.0382,
+        "constant_rate": 0.1413
+      }
+    }
+  },
+  "params": {
+    "window_days": 150,
+    "bias": -1.2108,
+    "features": [
+      {
+        "name": "tavg_14d",
+        "center": 22.524,
+        "scale": 3.98,
+        "weight": 0.1982
+      },
+      {
+        "name": "rh_14d",
+        "center": 77.858,
+        "scale": 8.699,
+        "weight": -0.127
+      },
+      {
+        "name": "rain_14d",
+        "center": 86.089,
+        "scale": 87.988,
+        "weight": 0.0897
+      },
+      {
+        "name": "rain_days_14d",
+        "center": 4.275,
+        "scale": 2.392,
+        "weight": 0.3389
+      },
+      {
+        "name": "lwd_14d",
+        "center": 4.713,
+        "scale": 3.42,
+        "weight": -0.1478
+      },
+      {
+        "name": "lwd_30d",
+        "center": 4.609,
+        "scale": 3.104,
+        "weight": -0.3382
+      },
+      {
+        "name": "tmin_7d",
+        "center": 17.6,
+        "scale": 4.79,
+        "weight": -0.1125
+      },
+      {
+        "name": "rain_days_season",
+        "center": 17.242,
+        "scale": 15.555,
+        "weight": 0.7942
+      },
+      {
+        "name": "wet_warm_days_season",
+        "center": 14.829,
+        "scale": 14.624,
+        "weight": -0.9645
+      },
+      {
+        "name": "doy",
+        "center": 200.945,
+        "scale": 46.535,
+        "weight": -0.563
+      },
+      {
+        "name": "prev_survey_log",
+        "center": 0.473,
+        "scale": 1.026,
+        "weight": 3.1169
+      }
+    ]
+  },
+  "season_profile": {
+    "05-a": 0.154,
+    "05-b": 0.224,
+    "06-a": 0.257,
+    "06-b": 0.258,
+    "07-a": 0.286,
+    "07-b": 0.271,
+    "08-a": 0.259,
+    "08-b": 0.267,
+    "09-a": 0.274,
+    "09-b": 0.295,
+    "10-a": 0.25,
+    "10-b": 0.1
+  }
+}

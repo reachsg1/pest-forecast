@@ -69,3 +69,30 @@ def test_decide_metrics(monkeypatch):
     low_rec = {**GOOD, "test": {**GOOD["test"], "classification": {"survey_logit": {"recall": 0.3}}}}
     assert not service.decide(low_rec, "p", TODAY)["listed"]
     assert not service.decide({"status": "not_evaluated"}, "p", TODAY)["listed"]
+
+
+def test_hold_keeps_passing_pest_off_public_screens(monkeypatch):
+    # 기준은 넘지만 정답 자료 확인 전이라 공개를 미룬 병해충: 일반 화면에서 빠지고 이유·수치는 남는다
+    _years(monkeypatch, range(2021, 2027))
+    monkeypatch.setattr(service, "HOLD", {"p": "예찰 정답 확인 필요"})
+    d = service.decide_public(GOOD, "p", TODAY)
+    assert not d["listed"] and d["hold"] and d["reason"] == "예찰 정답 확인 필요" and d["auc"] == 0.88
+    # 재학습 교체 판정(decide)은 보류와 무관하게 정확도만 본다
+    assert service.decide(GOOD, "p", TODAY)["listed"]
+
+
+def test_hold_does_not_change_other_pests_or_failing_reason(monkeypatch):
+    _years(monkeypatch, range(2021, 2027))
+    monkeypatch.setattr(service, "HOLD", {"p": "예찰 정답 확인 필요"})
+    assert service.decide_public(GOOD, "q", TODAY)["listed"]
+    low_auc = {**GOOD, "test": {**GOOD["test"], "auc": {"survey_logit": 0.7}}}
+    d = service.decide_public(low_auc, "p", TODAY)
+    assert not d["listed"] and "0.75" in d["reason"] and "hold" not in d
+
+
+def test_hold_keys_are_real_pests():
+    # 오타·이름 변경으로 보류하려던 병해충이 공개되는 일을 막는다
+    from models._base.registry import discover
+
+    pests = {m.card.pest_id for m in discover()}
+    assert set(service.HOLD) <= pests

@@ -1,0 +1,370 @@
+{
+  "pest_id": "apple_asiatic_leafroller",
+  "generated": "2026-12-04",
+  "target": "시군구 예찰 조사값 > 0 (발생)",
+  "train_years": "2021-2025",
+  "test_years": "2026-2026",
+  "threshold": 0.5,
+  "features": [
+    "tavg_14d",
+    "rh_14d",
+    "rain_14d",
+    "rain_days_14d",
+    "lwd_14d",
+    "lwd_30d",
+    "tmin_7d",
+    "rain_days_season",
+    "wet_warm_days_season",
+    "doy",
+    "prev_survey_log",
+    "sgg_elev_gentle",
+    "sgg_tpi_1k_gentle",
+    "sgg_tpi_4k_gentle",
+    "sgg_dist_sea_km_gentle",
+    "sgg_gentle_share",
+    "sgg_steep_share",
+    "sgg_relief_5k_mean",
+    "sgg_northness_mean"
+  ],
+  "static": "terrain",
+  "asos": false,
+  "prev_item": null,
+  "calibration": null,
+  "n_sigungu": 25,
+  "skipped": {
+    "좌표 없음": 27
+  },
+  "hyperparams": {
+    "rf": {
+      "n_estimators": 500,
+      "min_samples_leaf": 5,
+      "max_features": "sqrt"
+    },
+    "xgb": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5
+    },
+    "rf_cv_logloss": {
+      "5": 0.4076,
+      "10": 0.4092,
+      "20": 0.4197
+    },
+    "xgb_cv_logloss": {
+      "d3_n200": 0.4122,
+      "d3_n400": 0.4333,
+      "d4_n200": 0.4137,
+      "d4_n400": 0.4386,
+      "d6_n200": 0.417,
+      "d6_n400": 0.4406
+    }
+  },
+  "test": {
+    "n": 240,
+    "positive_rate": 0.192,
+    "models": {
+      "survey_rf": {
+        "auc": 0.951,
+        "within_round_auc": 0.955,
+        "brier": 0.0758,
+        "accuracy": 0.887,
+        "precision": 0.694,
+        "recall": 0.739,
+        "f1": 0.716,
+        "confusion": {
+          "tp": 34,
+          "fp": 15,
+          "fn": 12,
+          "tn": 179
+        }
+      },
+      "survey_xgb": {
+        "auc": 0.949,
+        "within_round_auc": 0.941,
+        "brier": 0.0748,
+        "accuracy": 0.896,
+        "precision": 0.733,
+        "recall": 0.717,
+        "f1": 0.725,
+        "confusion": {
+          "tp": 33,
+          "fp": 12,
+          "fn": 13,
+          "tn": 182
+        }
+      },
+      "survey_hist": {
+        "auc": 0.897,
+        "within_round_auc": 0.911,
+        "brier": 0.0943,
+        "accuracy": 0.879,
+        "precision": 0.905,
+        "recall": 0.413,
+        "f1": 0.567,
+        "confusion": {
+          "tp": 19,
+          "fp": 2,
+          "fn": 27,
+          "tn": 192
+        }
+      },
+      "survey_ens": {
+        "auc": 0.965,
+        "within_round_auc": 0.973,
+        "brier": 0.0718,
+        "accuracy": 0.904,
+        "precision": 0.871,
+        "recall": 0.587,
+        "f1": 0.701,
+        "confusion": {
+          "tp": 27,
+          "fp": 4,
+          "fn": 19,
+          "tn": 190
+        }
+      }
+    },
+    "baselines": {
+      "default_rule": {
+        "auc": 0.5,
+        "within_round_auc": 0.5,
+        "accuracy": 0.808,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 46,
+          "tn": 194
+        }
+      },
+      "climatology": {
+        "auc": 0.546,
+        "within_round_auc": 0.5,
+        "accuracy": 0.808,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 46,
+          "tn": 194
+        },
+        "brier": 0.1625
+      },
+      "persistence": {
+        "auc": 0.866,
+        "within_round_auc": 0.892
+      }
+    }
+  },
+  "test_by_year": {
+    "2026": {
+      "n": 240,
+      "positive_rate": 0.192,
+      "models": {
+        "survey_rf": {
+          "auc": 0.951,
+          "within_round_auc": 0.955,
+          "brier": 0.0758,
+          "accuracy": 0.887,
+          "precision": 0.694,
+          "recall": 0.739,
+          "f1": 0.716,
+          "confusion": {
+            "tp": 34,
+            "fp": 15,
+            "fn": 12,
+            "tn": 179
+          }
+        },
+        "survey_xgb": {
+          "auc": 0.949,
+          "within_round_auc": 0.941,
+          "brier": 0.0748,
+          "accuracy": 0.896,
+          "precision": 0.733,
+          "recall": 0.717,
+          "f1": 0.725,
+          "confusion": {
+            "tp": 33,
+            "fp": 12,
+            "fn": 13,
+            "tn": 182
+          }
+        },
+        "survey_hist": {
+          "auc": 0.897,
+          "within_round_auc": 0.911,
+          "brier": 0.0943,
+          "accuracy": 0.879,
+          "precision": 0.905,
+          "recall": 0.413,
+          "f1": 0.567,
+          "confusion": {
+            "tp": 19,
+            "fp": 2,
+            "fn": 27,
+            "tn": 192
+          }
+        },
+        "survey_ens": {
+          "auc": 0.965,
+          "within_round_auc": 0.973,
+          "brier": 0.0718,
+          "accuracy": 0.904,
+          "precision": 0.871,
+          "recall": 0.587,
+          "f1": 0.701,
+          "confusion": {
+            "tp": 27,
+            "fp": 4,
+            "fn": 19,
+            "tn": 190
+          }
+        }
+      },
+      "baselines": {
+        "default_rule": {
+          "auc": 0.5,
+          "within_round_auc": 0.5,
+          "accuracy": 0.808,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 46,
+            "tn": 194
+          }
+        },
+        "climatology": {
+          "auc": 0.546,
+          "within_round_auc": 0.5,
+          "accuracy": 0.808,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 46,
+            "tn": 194
+          },
+          "brier": 0.1625
+        },
+        "persistence": {
+          "auc": 0.866,
+          "within_round_auc": 0.892
+        }
+      }
+    }
+  },
+  "train": {
+    "n": 727,
+    "positive_rate": 0.272,
+    "models": {
+      "survey_rf": {
+        "auc": 0.978,
+        "within_round_auc": 0.975,
+        "brier": 0.0701,
+        "accuracy": 0.938,
+        "precision": 0.932,
+        "recall": 0.833,
+        "f1": 0.88,
+        "confusion": {
+          "tp": 165,
+          "fp": 12,
+          "fn": 33,
+          "tn": 517
+        }
+      },
+      "survey_xgb": {
+        "auc": 0.967,
+        "within_round_auc": 0.958,
+        "brier": 0.0724,
+        "accuracy": 0.919,
+        "precision": 0.906,
+        "recall": 0.783,
+        "f1": 0.84,
+        "confusion": {
+          "tp": 155,
+          "fp": 16,
+          "fn": 43,
+          "tn": 513
+        }
+      },
+      "survey_hist": {
+        "auc": 0.797,
+        "within_round_auc": 0.779,
+        "brier": 0.1462,
+        "accuracy": 0.803,
+        "precision": 0.778,
+        "recall": 0.389,
+        "f1": 0.519,
+        "confusion": {
+          "tp": 77,
+          "fp": 22,
+          "fn": 121,
+          "tn": 507
+        }
+      },
+      "survey_ens": {
+        "auc": 0.959,
+        "within_round_auc": 0.961,
+        "brier": 0.0871,
+        "accuracy": 0.876,
+        "precision": 0.891,
+        "recall": 0.621,
+        "f1": 0.732,
+        "confusion": {
+          "tp": 123,
+          "fp": 15,
+          "fn": 75,
+          "tn": 514
+        }
+      }
+    },
+    "baselines": {
+      "default_rule": {
+        "auc": 0.5,
+        "within_round_auc": 0.5,
+        "accuracy": 0.728,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 198,
+          "tn": 529
+        }
+      },
+      "climatology": {
+        "auc": 0.588,
+        "within_round_auc": 0.5,
+        "accuracy": 0.728,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 198,
+          "tn": 529
+        },
+        "brier": 0.1933
+      },
+      "persistence": {
+        "auc": 0.75,
+        "within_round_auc": 0.75
+      }
+    }
+  }
+}

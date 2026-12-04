@@ -13,3 +13,8 @@ apple_white_rot,apple,사과 겹무늬썩음병,Botryosphaeria dothidea,disease,
 apple_valsa_canker,apple,사과 부란병,Valsa mali,disease,sick,D00000895,4,10
 apple_peach_fruit_moth,apple,복숭아심식나방,Carposina sasakii,insect,insect,H00000242,4,10
 pepper_virus,pepper,고추 바이러스병,바이러스 복합(CMV·BBWV2·PepMoV·PMMoV·TSWV 등),disease,sick,D00000189,6,9
+rice_bacterial_grain_rot,rice,세균벼알마름병,Burkholderia glumae,disease,sick,D00000742,7,9
+apple_leaf_miner,apple,사과굴나방,Phyllonorycter ringoniella,insect,insect,H00000243,4,10
+apple_plum_fruit_moth,apple,복숭아순나방붙이,Grapholita dimorpha,insect,insect,H00000570,4,10
+apple_asiatic_leafroller,apple,사과무늬잎말이나방,Archips breviplicanus,insect,insect,H00000238,4,10
+apple_summer_fruit_tortrix,apple,애모무늬잎말이나방,Adoxophyes orana,insect,insect,H00000231,4,10

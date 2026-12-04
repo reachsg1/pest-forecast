@@ -42,6 +42,11 @@ EXTRACT = {
     "rice_leaf_blast": ("논벼", "잎도열병"),
     "rice_planthoppers": ("논벼", "멸구"),
     "rice_sheath_blight": ("논벼", "잎집무늬마름병"),
+    "rice_bacterial_grain_rot": ("논벼", "세균벼알마름병"),
+    "apple_leaf_miner": ("사과", "사과굴나방"),
+    "apple_plum_fruit_moth": ("사과", "복숭아순나방붙이"),
+    "apple_asiatic_leafroller": ("사과", "사과무늬잎말이나방"),
+    "apple_summer_fruit_tortrix": ("사과", "애모무늬잎말이나방"),
 }
 
 

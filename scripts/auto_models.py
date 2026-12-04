@@ -42,6 +42,11 @@ NCPMS = {
     "rice_leaf_blast": ("FC010101", "01322", "00204"),
     "rice_planthoppers": ("FC010101", "01322", "00204"),
     "rice_sheath_blight": ("FC010101", "01322", "00204"),
+    "rice_bacterial_grain_rot": ("FC010101", "01322", "00204"),
+    "apple_leaf_miner": ("FT010601", "01322", "00209"),
+    "apple_plum_fruit_moth": ("FT010601", "01322", "00209"),
+    "apple_asiatic_leafroller": ("FT010601", "01322", "00209"),
+    "apple_summer_fruit_tortrix": ("FT010601", "01322", "00209"),
 }
 from pipeline.retrain import window  # noqa: E402
 from pipeline.survey_train import _years  # noqa: E402

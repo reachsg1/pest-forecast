@@ -1,0 +1,182 @@
+{
+  "model_id": "apple_summer_fruit_tortrix__survey_rf",
+  "version": "0.1.0",
+  "evaluated_at": "2026-12-04",
+  "status": "survey_evaluated",
+  "uses_survey": true,
+  "algorithm": "Random Forest",
+  "method": "연도 분리 검증: 학습 2021-2025, 시험 2026-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
+  "n_sigungu": 25,
+  "skipped": {
+    "좌표 없음": 27
+  },
+  "test": {
+    "n": 240,
+    "positive_rate": 0.196,
+    "auc": {
+      "survey_logit": 0.923,
+      "climatology": 0.483,
+      "default_rule": 0.5,
+      "persistence": 0.753
+    },
+    "within_round_auc": {
+      "survey_logit": 0.918,
+      "climatology": 0.5,
+      "default_rule": 0.5,
+      "persistence": 0.744
+    },
+    "brier": {
+      "survey_logit": 0.1001,
+      "climatology": 0.1877
+    },
+    "classification": {
+      "survey_logit": {
+        "accuracy": 0.854,
+        "precision": 0.591,
+        "recall": 0.83,
+        "f1": 0.69
+      },
+      "default_rule": {
+        "accuracy": 0.804,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "climatology": {
+        "accuracy": 0.804,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    }
+  },
+  "test_by_year": {
+    "2026": {
+      "n": 240,
+      "positive_rate": 0.196,
+      "auc": {
+        "survey_logit": 0.923,
+        "climatology": 0.483,
+        "default_rule": 0.5,
+        "persistence": 0.753
+      },
+      "within_round_auc": {
+        "survey_logit": 0.918,
+        "climatology": 0.5,
+        "default_rule": 0.5,
+        "persistence": 0.744
+      },
+      "brier": {
+        "survey_logit": 0.1001,
+        "climatology": 0.1877
+      },
+      "classification": {
+        "survey_logit": {
+          "accuracy": 0.854,
+          "precision": 0.591,
+          "recall": 0.83,
+          "f1": 0.69
+        },
+        "default_rule": {
+          "accuracy": 0.804,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "climatology": {
+          "accuracy": 0.804,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        }
+      }
+    }
+  },
+  "note": "AUC 1.0=완벽, 0.5=무작위. '같은 회차 변별력'은 같은 조사일의 시군끼리 비교한 AUC로, 계절(시기) 효과를 뺀 성능입니다.",
+  "hyperparams": {
+    "n_estimators": 500,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  },
+  "importance": {
+    "basis": "불순도 감소(RF)",
+    "values": [
+      {
+        "feature": "prev_survey_log",
+        "share": 0.2715
+      },
+      {
+        "feature": "sgg_dist_sea_km_gentle",
+        "share": 0.0881
+      },
+      {
+        "feature": "sgg_tpi_4k_gentle",
+        "share": 0.0683
+      },
+      {
+        "feature": "sgg_relief_5k_mean",
+        "share": 0.067
+      },
+      {
+        "feature": "sgg_tpi_1k_gentle",
+        "share": 0.0535
+      },
+      {
+        "feature": "sgg_steep_share",
+        "share": 0.0491
+      },
+      {
+        "feature": "sgg_northness_mean",
+        "share": 0.047
+      },
+      {
+        "feature": "sgg_gentle_share",
+        "share": 0.0467
+      },
+      {
+        "feature": "lwd_30d",
+        "share": 0.0444
+      },
+      {
+        "feature": "lwd_14d",
+        "share": 0.0415
+      },
+      {
+        "feature": "sgg_elev_gentle",
+        "share": 0.0395
+      },
+      {
+        "feature": "tavg_14d",
+        "share": 0.0331
+      },
+      {
+        "feature": "doy",
+        "share": 0.0271
+      },
+      {
+        "feature": "rh_14d",
+        "share": 0.0264
+      },
+      {
+        "feature": "rain_14d",
+        "share": 0.0253
+      },
+      {
+        "feature": "tmin_7d",
+        "share": 0.0251
+      },
+      {
+        "feature": "rain_days_season",
+        "share": 0.0169
+      },
+      {
+        "feature": "wet_warm_days_season",
+        "share": 0.0148
+      },
+      {
+        "feature": "rain_days_14d",
+        "share": 0.0147
+      }
+    ]
+  }
+}

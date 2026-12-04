@@ -1,0 +1,96 @@
+{
+  "model_id": "rice_bacterial_grain_rot__survey_hist",
+  "version": "0.1.0",
+  "evaluated_at": "2026-12-04",
+  "status": "survey_evaluated",
+  "uses_survey": true,
+  "algorithm": "로지스틱 회귀",
+  "method": "연도 분리 검증: 학습 2015-2025, 시험 2026-2026. 정답 = 시군구 예찰값 > 0. 정확도·정밀도·재현율은 위험지수 50(주의보) 이상을 '발생'으로 볼 때.",
+  "n_sigungu": 137,
+  "skipped": {
+    "좌표 없음": 497
+  },
+  "test": {
+    "n": 1088,
+    "positive_rate": 0.068,
+    "auc": {
+      "survey_logit": 0.891,
+      "climatology": 0.865,
+      "default_rule": 0.5,
+      "persistence": 0.684
+    },
+    "within_round_auc": {
+      "survey_logit": 0.418,
+      "climatology": 0.5,
+      "default_rule": 0.5,
+      "persistence": 0.563
+    },
+    "brier": {
+      "survey_logit": 0.0498,
+      "climatology": 0.0541
+    },
+    "classification": {
+      "survey_logit": {
+        "accuracy": 0.936,
+        "precision": 0.833,
+        "recall": 0.068,
+        "f1": 0.125
+      },
+      "default_rule": {
+        "accuracy": 0.932,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "climatology": {
+        "accuracy": 0.932,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    }
+  },
+  "test_by_year": {
+    "2026": {
+      "n": 1088,
+      "positive_rate": 0.068,
+      "auc": {
+        "survey_logit": 0.891,
+        "climatology": 0.865,
+        "default_rule": 0.5,
+        "persistence": 0.684
+      },
+      "within_round_auc": {
+        "survey_logit": 0.418,
+        "climatology": 0.5,
+        "default_rule": 0.5,
+        "persistence": 0.563
+      },
+      "brier": {
+        "survey_logit": 0.0498,
+        "climatology": 0.0541
+      },
+      "classification": {
+        "survey_logit": {
+          "accuracy": 0.936,
+          "precision": 0.833,
+          "recall": 0.068,
+          "f1": 0.125
+        },
+        "default_rule": {
+          "accuracy": 0.932,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        },
+        "climatology": {
+          "accuracy": 0.932,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        }
+      }
+    }
+  },
+  "note": "AUC 1.0=완벽, 0.5=무작위. '같은 회차 변별력'은 같은 조사일의 시군끼리 비교한 AUC로, 계절(시기) 효과를 뺀 성능입니다."
+}

@@ -8,6 +8,7 @@
 - 예찰 검증(status = survey_evaluated)이 있어야 한다. 규칙형만 있고 예찰로 맞춰 보지 못했으면 '검증 전'.
 - AUC ≥ MIN_AUC (어디가 더 위험한지 가리는 힘)
 - 재현율(실제 발생 중 위험지수 50 이상으로 미리 알린 비율) ≥ MIN_RECALL — 대부분 '정상'으로 보이는 모델 방지
+공개 보류(HOLD): 기준을 넘어도 정답 자료 확인이 필요한 병해충은 decide_public 이 일반 화면에서 뺀다.
 기준에 못 미치는 병해충도 배치는 계속 계산하고(관리자 '모델 검증'에서 보임), 예찰이 쌓여 모델이 다시 만들어지거나
 정확도가 오르면 다음 배치부터 자동으로 서비스 목록에 나온다(scripts/auto_models.py 주간 실행).
 """
@@ -22,6 +23,17 @@ from . import config
 MIN_AUC = 0.75
 MIN_RECALL = 0.40
 MIN_YEARS = 5  # 첫 조사 연도~끝난 시즌이 이보다 짧으면 서비스하지 않는다(학습 4년 + 시험 1년)
+
+# 공개 보류: 위 기준은 넘지만 정답 자료 자체를 믿기 어려워 일반 화면에 내지 않는 병해충 → 이유(관리자 '모델 검증'에 표시).
+# 배치는 계속 계산하고 재학습 교체 판정(decide)에는 영향이 없다. 확인이 끝나면 해당 줄을 지우면 다음 배치부터 공개된다.
+_TRAP_HOLD = ("예찰 정답 확인 필요 — 트랩 포획 수가 시군마다 '시즌 내내 0' 아니면 '거의 매번 포획'으로 갈린다. "
+              "0이 '안 잡힘'인지 '트랩 미운영'인지 담당 연구자 확인 전까지 공개 보류(2026.12.04.)")
+HOLD: dict[str, str] = {
+    "apple_leaf_miner": _TRAP_HOLD,
+    "apple_plum_fruit_moth": _TRAP_HOLD,
+    "apple_asiatic_leafroller": _TRAP_HOLD,
+    "apple_summer_fruit_tortrix": _TRAP_HOLD,
+}
 
 
 def last_season(today: date) -> int:
@@ -86,3 +98,11 @@ def decide(ev: dict | None, pest_id: str = "", today: date | None = None) -> dic
     if recall is None or recall < MIN_RECALL:
         return {**out, "listed": False, "reason": f"실제 발생을 미리 알린 비율 {recall} — 기준 {MIN_RECALL} 미만"}
     return {**out, "listed": True, "reason": "예찰 검증 통과"}
+
+
+def decide_public(ev: dict | None, pest_id: str = "", today: date | None = None) -> dict:
+    """일반 화면 노출 판정 = decide + 공개 보류(HOLD). 기준 미달이면 그 이유를 그대로 둔다."""
+    d = decide(ev, pest_id, today)
+    if d["listed"] and pest_id in HOLD:
+        return {**d, "listed": False, "hold": True, "reason": HOLD[pest_id]}
+    return d
