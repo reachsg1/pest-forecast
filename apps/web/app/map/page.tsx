@@ -32,8 +32,9 @@ export default async function MapPage() {
     ]) as ModelLite[],
   }));
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <div className="md:space-y-4">
+      {/* 휴대폰 폭에서는 지도가 화면을 가득 채우므로 제목 줄은 화면 낭독기용으로만 둔다 */}
+      <div className="flex flex-wrap items-baseline justify-between gap-2 max-md:sr-only">
         <h1 className="page-title">위험도 지도</h1>
         <p className="num text-xs text-slate-400">기준일 {fmtDate(summary?.issued_date)} · 관측지점 {spots.length}곳 · 원을 누르면 지점 상세</p>
       </div>

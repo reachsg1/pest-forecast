@@ -8,8 +8,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import RiskBadge from "./RiskBadge";
 import AddressSearch, { type GeoHit } from "./AddressSearch";
 import SpotPanel from "./SpotPanel";
+import MapMobileControls from "./MapMobileControls";
 import { Icon } from "./ui";
-import { GRADES, NA, typeLabel, fmtIndex, gradeOf, gradeRank, perfText } from "@/lib/grades";
+import { GRADES, NA, NA_REASONS, typeLabel, fmtIndex, gradeOf, gradeRank, perfText } from "@/lib/grades";
 import type { Grade, ModelLite, NaReason, RiskFile, RiskSpotEntry, Spot } from "@/lib/types";
 import { fmtDate } from "@/lib/format";
 import { BASEMAP_LAYERS, MAP_STYLE, type Basemap } from "@/lib/mapStyle";
@@ -116,6 +117,12 @@ export default function MapView({ pests, spots, horizon, issuedDate }: { pests: 
       map.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
       map.addControl(new ml.AttributionControl({ compact: true, customAttribution: "시군 경계: 통계청 SGIS(공공누리 1유형) · vuski/admdongkor(CC BY 4.0)" }));
       map.on("load", () => {
+        // 휴대폰 폭: 처음에 펼쳐져 있는 출처 표시가 아래 날짜 띠를 가린다 — 접은 채로 시작한다(ⓘ 단추로 다시 열 수 있음)
+        if (window.matchMedia?.("(max-width: 767px)").matches) {
+          const attrib = containerRef.current?.querySelector(".maplibregl-ctrl-attrib");
+          attrib?.classList.remove("maplibregl-compact-show");
+          attrib?.removeAttribute("open");
+        }
         // 시군 색(경계) — 지점 원 아래에 깐다
         map.addSource("sgg", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         map.addLayer({ id: "sgg-fill", type: "fill", source: "sgg", layout: { visibility: "none" }, paint: { "fill-color": SGG_FILL, "fill-opacity": ["case", ["<", ["get", "idx"], 0], 0.45, 0.78] as unknown as number } });
@@ -263,6 +270,18 @@ export default function MapView({ pests, spots, horizon, issuedDate }: { pests: 
   const counts = GRADES.map((g) => ({ ...g, n: entries.filter((e) => e.grade === g.name).length }));
   const naCount = entries.filter((e) => e.grade == null).length;
 
+  // 휴대폰 조작부(MapMobileControls)에 넘길 값
+  const cropKo = pests.find((p) => p.crop === crop)?.crop_ko ?? "";
+  // 등급을 계산한 지점이 하나도 없으면 0만 늘어놓지 않고 이유를 말한다('해당 없음'은 등급이 아니다)
+  const emptyNote =
+    entries.length > 0 && naCount === entries.length
+      ? entries.some((e) => e.na === "off_season")
+        ? `${offset === 0 ? "지금은" : "이 날은"} ${cropKo} 재배 시기가 아니에요`
+        : "위험도를 계산한 지점이 없어요"
+      : null;
+  const selEntry = selected ? entries.find((e) => e.spot_code === selected) : undefined;
+  const asideRef = useRef<HTMLElement | null>(null);
+
   // 주소 검색 → 그 위치로 이동하고 가장 가까운 관측지점을 연다
   const goTo = (h: GeoHit) => {
     mapRef.current?.flyTo({ center: [h.lon, h.lat], zoom: 10.5, speed: 1.4 });
@@ -287,11 +306,12 @@ export default function MapView({ pests, spots, horizon, issuedDate }: { pests: 
     <div className="space-y-4">
       {/* 지도 + 패널 */}
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <div className="relative h-[calc(100vh-12rem)] min-h-[560px] overflow-hidden rounded-3xl bg-slate-900 shadow-lift ring-1 ring-black/5">
+        {/* 휴대폰 폭: 머리글(4rem)과 하단 바로가기(3.5rem) 사이를 지도가 가득 채운다(main 의 여백을 상쇄) */}
+        <div className="relative -mx-4 -mt-8 h-[calc(100dvh-7.5rem-env(safe-area-inset-bottom))] min-h-[240px] overflow-hidden bg-slate-900 sm:-mx-6 sm:-mt-10 md:mx-0 md:mt-0 md:h-[calc(100vh-12rem)] md:min-h-[560px] md:rounded-3xl md:shadow-lift md:ring-1 md:ring-black/5">
           <div ref={containerRef} className="h-full w-full" aria-label={`${pestName} 위험도 지도`} role="application" />
 
-          {/* 조건 패널 (지도 위에 떠 있는 유리 패널) */}
-          <div className="glass-dark absolute left-3 right-14 top-3 space-y-3 p-3.5 sm:right-auto sm:w-[380px]" role="group" aria-label="예측 조건">
+          {/* 조건 패널 (지도 위에 떠 있는 유리 패널) — 휴대폰 폭에서는 지도를 너무 덮어 MapMobileControls 가 대신한다 */}
+          <div className="glass-dark absolute left-3 top-3 hidden w-[380px] space-y-3 p-3.5 md:block" role="group" aria-label="예측 조건">
             <AddressSearch dark onPick={goTo} placeholder="주소·지명으로 이동 (예: 영양군)" />
             <div className="grid grid-cols-[1fr_1.5fr] gap-2">
               <label>
@@ -449,7 +469,7 @@ export default function MapView({ pests, spots, horizon, issuedDate }: { pests: 
           {loading && <div className="glass-dark absolute left-1/2 top-3 -translate-x-1/2 rounded-full px-3 py-1 text-xs">불러오는 중…</div>}
 
           {/* 범례 */}
-          <div className="glass-dark absolute bottom-9 left-3 max-w-[calc(100%-1.5rem)] px-3.5 py-2.5 text-xs sm:bottom-3 sm:max-w-[calc(100%-16rem)]" aria-label="범례">
+          <div className="glass-dark absolute bottom-3 left-3 hidden max-w-[calc(100%-16rem)] px-3.5 py-2.5 text-xs md:block" aria-label="범례">
             <div className="mb-1.5 font-semibold">
               {pestName} <span className="font-normal text-white/50">· {offset === 0 ? "오늘" : `+${offset}일`}</span>
               {pestModels.length > 1 && model && <span className="ml-1.5 rounded bg-emerald-400/20 px-1.5 py-0.5 text-[10px] font-medium text-emerald-100">{model.label}</span>}
@@ -492,8 +512,30 @@ export default function MapView({ pests, spots, horizon, issuedDate }: { pests: 
             </ul>
             )}
           </div>
+
+          <MapMobileControls
+            crops={crops.map((c) => ({ id: c, name: pests.find((x) => x.crop === c)?.crop_ko ?? c }))}
+            crop={crop}
+            cropPests={cropPests}
+            pestId={pestId}
+            pestName={pestName}
+            models={pestModels}
+            modelId={modelId}
+            offset={offset}
+            horizon={horizon}
+            dateText={fmtDate(addDays(issuedDate, offset))}
+            view={view}
+            counts={counts}
+            naCount={naCount}
+            emptyNote={emptyNote}
+            sggAlert={view === "sgg" && sggVals.length > 0 ? { total: sggVals.length, alert: sggVals.filter((v) => v.idx != null && v.idx >= 50).length } : null}
+            selected={selEntry ? { name: selEntry.name, index: selEntry.index, grade: selEntry.grade, naShort: selEntry.na ? NA_REASONS[selEntry.na].short : null } : null}
+            onDetail={() => asideRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            setParams={setParams}
+            onPickAddress={goTo}
+          />
         </div>
-        <aside className="card p-5" aria-label="선택 지점 정보">
+        <aside ref={asideRef} className="card scroll-mt-20 p-5" aria-label="선택 지점 정보">
           {selected ? (
             <SpotPanel
               code={selected}

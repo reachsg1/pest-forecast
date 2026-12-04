@@ -7,7 +7,7 @@ import { Icon } from "./ui";
 import { loadFarms, type Farm } from "@/lib/farms";
 import { fmtDate } from "@/lib/format";
 import { gradeOf, gradeRank } from "@/lib/grades";
-import { advice, dow, localToday, splitWeather, tomorrowLine } from "@/lib/weather";
+import { advice, dayLabel, dow, isNearName, isWet, localToday, splitWeather } from "@/lib/weather";
 import type { Grade, SpotFile } from "@/lib/types";
 
 /**
@@ -26,6 +26,7 @@ const MENU = [
   { href: "/replay", icon: "trend", label: "예측과 실제", desc: "예측이 맞은 정도", tone: "bg-slate-100 text-slate-600" },
 ] as const;
 const ALERT_RANK = gradeRank("주의보");
+const WX_DAYS = 5; // 히어로에 보여 줄 예보 일수
 
 /** 농장 작물의 병해충 중 오늘 가장 높은 등급(모두 '해당 없음'이면 null) */
 function farmGrade(file: SpotFile | null | undefined, crop: string, pests: PestLite[]): Grade | null {
@@ -89,12 +90,18 @@ export default function MobileHome({ pests, issued, title, sub, shareText }: Pro
             : active.length === farms.length
               ? `오늘 내 농장 ${farms.length}곳 모두 정상`
               : `오늘 재배 중인 내 농장 ${active.length}곳 모두 정상`;
-    const first = files[farms[0].spot_code];
-    const today = localToday(); // 날씨 문장의 날짜 이름은 실제 오늘 기준(lib/weather)
-    const fc = first ? splitWeather(first.weather, first.issued_date, today).forecast : [];
-    const line = [tomorrowLine(fc, today), advice(fc, today)[0]?.split(" — ")[0]].filter(Boolean).join(". ");
-    return { headline, line, alertFarms };
+    return { headline, line: "", alertFarms };
   }, [farms, files, pests, title, sub]);
+
+  // 첫 농장의 날씨: 닷새 치 최고·최저와 비 오는 날, 농작업 참고 한 줄(날짜 이름은 실제 오늘 기준 — lib/weather)
+  const wx = useMemo(() => {
+    const first = farms[0] ? files[farms[0].spot_code] : null;
+    if (!first) return null;
+    const today = localToday();
+    const fc = splitWeather(first.weather, first.issued_date, today).forecast;
+    const days = fc.filter((d) => d.tmax != null && d.tmin != null).slice(0, WX_DAYS);
+    return days.length > 0 ? { today, days, tip: advice(fc, today)[0] ?? "" } : null;
+  }, [farms, files]);
 
   return (
     <div className="space-y-3 md:hidden">
@@ -107,6 +114,37 @@ export default function MobileHome({ pests, issued, title, sub, shareText }: Pro
             {view.headline}
           </h1>
           {view.line && <p className="mt-1.5 text-[13px] leading-relaxed text-white/80">{view.line}</p>}
+          {wx && (
+            <Link href="/weather" className="mt-3 block rounded-2xl border border-white/10 bg-white/[0.07] px-1.5 pb-2 pt-2.5 active:bg-white/[0.12]">
+              <span className="sr-only">{farms[0]?.name} 날씨 자세히 보기. </span>
+              <ol className="grid" style={{ gridTemplateColumns: `repeat(${wx.days.length}, minmax(0, 1fr))` }}>
+                {wx.days.map((d) => {
+                  const name = dayLabel(d, wx.today);
+                  const wet = isWet(d);
+                  return (
+                    <li key={d.date} className="flex flex-col items-center gap-0.5 text-center">
+                      <span className="sr-only">
+                        {name} 최고 {Math.round(d.tmax!)}도 최저 {Math.round(d.tmin!)}도{d.rain == null ? "" : wet ? ", 비" : ", 비 없음"}.
+                      </span>
+                      <span aria-hidden="true" className="text-[11px] text-white/65">
+                        {isNearName(name) ? name : dow(d.date)}
+                      </span>
+                      <span aria-hidden="true" className="grid h-4 place-items-center">
+                        {wet ? <Icon name="rain" className="h-4 w-4 text-sky-200" /> : <span className="h-1 w-1 rounded-full bg-white/30" />}
+                      </span>
+                      <b aria-hidden="true" className="num text-sm font-semibold">
+                        {Math.round(d.tmax!)}°
+                      </b>
+                      <span aria-hidden="true" className="num text-[11px] text-white/60">
+                        {Math.round(d.tmin!)}°
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+              {wx.tip && <p className="mt-2 border-t border-white/10 px-2 pt-2 text-xs leading-relaxed text-amber-100">{wx.tip}</p>}
+            </Link>
+          )}
         </div>
       </section>
 
