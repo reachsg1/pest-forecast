@@ -46,3 +46,19 @@ def test_extend_uses_mid_and_no_daily_drizzle():
     # 중기예보가 없는 날: 최근 14일 비 온 날이 절반 미만 → 0 (예전처럼 평균을 매일 나눠 넣지 않음)
     assert fut[last + timedelta(days=1)].rain == 0.0
     assert fut[last + timedelta(days=6)].rain == 0.0
+
+
+def test_extend_marks_forecast_source_and_rain_probability():
+    """날씨 메뉴가 예보값과 추정값을 가려 쓰도록 출처(short|mid|fill)와 강수확률을 남긴다."""
+    obs = _obs(20)
+    last = obs[-1].date
+    short = [DailyWeather(date=last + timedelta(days=1), tavg=5, tmax=9, tmin=1, rh=80, rain=3.0,
+                          is_forecast=True, fc_source="short", pop=70)]
+    mid = [kma.MidDay(date=last + timedelta(days=3), tmin=1, tmax=9, rain_prob=80, wf="흐리고 비")]
+    s = kma.extend_forecast(obs, short, last + timedelta(days=4), mid=mid)
+    by = {w.date: w for w in s}
+    assert (by[last].fc_source, by[last].pop) == ("", None)  # 관측
+    assert (by[last + timedelta(days=1)].fc_source, by[last + timedelta(days=1)].pop) == ("short", 70)
+    assert (by[last + timedelta(days=2)].fc_source, by[last + timedelta(days=2)].pop) == ("fill", None)  # 중기 없는 날
+    assert (by[last + timedelta(days=3)].fc_source, by[last + timedelta(days=3)].pop) == ("mid", 80)
+    assert by[last + timedelta(days=4)].fc_source == "fill"

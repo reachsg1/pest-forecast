@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroMap, { type HeroMapProps } from "@/components/HeroMap";
+import MobileHome from "@/components/MobileHome";
 import MyArea from "@/components/MyArea";
 import ShareButton from "@/components/ShareButton";
 import { Icon } from "@/components/ui";
@@ -20,6 +21,7 @@ const shortSgg = (s: string) => s.split(" ").slice(1).join(" ") || s;
  * - 재배 시기: 오늘~7일 뒤 위험이 번지는 지도 + 7일 전망 + 지금 할 일
  * - 재배 시기가 아닐 때: 지난 시즌 실제 예찰(NCPMS) 지도 + 시즌 돌아보기(평년 비교) + 겨울나기 + 다음 시즌 D-day
  * 공통: 내 지역, 예찰로 검증한 정확도, 공유하기
+ * 휴대폰 폭(md 미만)에서는 이 히어로 대신 메뉴를 고르는 화면(MobileHome)을 보여 준다.
  */
 export default async function HomePage() {
   const [summary, pests] = await Promise.all([getSummary(), getPests()]);
@@ -57,8 +59,20 @@ export default async function HomePage() {
       ? `${lead.year} 시즌 ${pestFullName(lead.crop_ko, lead.name_ko)}, 조사 시군 ${pct(lead.sggOcc)}에서 발생`
       : "병해충 발생 예측";
 
+  // 휴대폰 홈 맨 위 한 줄 — 등록한 농장이 없을 때 쓰는 전국 요약(농장이 있으면 MobileHome 이 내 농장 기준으로 바꾼다)
+  const mobileTitle = inSeason ? (alertSpots > 0 ? `오늘 주의보 이상 ${alertSpots}곳` : "오늘은 주의보 이상인 곳이 없어요") : "지금은 재배 시기가 아니에요";
+  const mobileSub = inSeason
+    ? look && look.spots > 0
+      ? `앞으로 7일 안에 경보 예상 ${look.spots}곳`
+      : "앞으로 7일 동안 경보가 예상되는 곳은 없어요"
+    : lead
+      ? `${lead.year} 시즌 ${pestFullName(lead.crop_ko, lead.name_ko)}, 조사 시군 ${pct(lead.sggOcc)}에서 발생`
+      : "";
+
   return (
-    <div className="lg:-mt-3">
+    <>
+    <MobileHome pests={pestLite.map(({ pest_id, crop }) => ({ pest_id, crop }))} issued={summary.issued_date} title={mobileTitle} sub={mobileSub} shareText={shareText} />
+    <div className="hidden md:block lg:-mt-3">
       {/* ── 히어로 ─────────────────────────────────────────── */}
       <section aria-labelledby="today" className="hero-dark break-keep">
         <div className="relative grid gap-5 px-5 py-6 sm:px-10 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-4 lg:py-6">
@@ -207,5 +221,6 @@ export default async function HomePage() {
       </section>
 
     </div>
+    </>
   );
 }

@@ -66,6 +66,9 @@ class DailyWeather:
     soil_moist: Optional[float] = None  # 토양수분 %
     is_forecast: bool = False
     is_interpolated: bool = False
+    # 예보 출처(화면 표시용, 모델 입력 아님): "short" 단기예보 / "mid" 중기예보(기온·비 오는 날만 예보값) / "fill" 예보 범위 밖(최근 평균)
+    fc_source: str = ""
+    pop: Optional[float] = None         # 강수확률 %(예보일만, 하루 중 최대)
 
     def estimated_lwd(self) -> float:
         """잎젖음시간이 관측되지 않았을 때의 추정값(시간).

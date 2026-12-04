@@ -179,6 +179,8 @@ export interface WeatherDay {
   sunshine: number | null;
   is_forecast: boolean;
   is_interpolated: boolean;
+  fc?: "short" | "mid" | "fill" | null; // 예보 출처(단기·중기·예보 범위 밖) — 옛 산출물에는 없음
+  pop?: number | null; // 강수확률 %(예보일만)
 }
 
 /** 관측지점 지형 요약(국토지리정보원 90m DEM) */

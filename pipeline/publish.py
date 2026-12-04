@@ -270,6 +270,9 @@ def publish(
                 "sunshine": _r(w.sunshine),
                 "is_forecast": w.is_forecast,
                 "is_interpolated": w.is_interpolated,
+                # 날씨 메뉴용: 예보 출처(short|mid|fill, 관측·데모는 null)와 강수확률(%)
+                "fc": w.fc_source or None,
+                "pop": _r(w.pop),
             }
             for w in weather_by_spot.get(code, [])
             if abs((w.date - issued).days) <= max(config.HISTORY_DAYS_SHOWN, horizon)

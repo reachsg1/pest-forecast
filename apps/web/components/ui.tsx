@@ -72,7 +72,7 @@ export function GradeBar({ counts, naCount = 0, legend = true, compact = false }
 }
 
 /** 작은 아이콘(인라인 SVG). 외부 아이콘 라이브러리 없이 일관된 선 아이콘을 쓴다. */
-export function Icon({ name, className = "h-4 w-4" }: { name: "map" | "farm" | "arrow" | "leaf" | "info" | "chart" | "close" | "location" | "plus" | "bell"; className?: string }) {
+export function Icon({ name, className = "h-4 w-4" }: { name: "map" | "farm" | "arrow" | "leaf" | "info" | "chart" | "close" | "location" | "plus" | "bell" | "home" | "cloud" | "rain" | "bug" | "trend" | "search"; className?: string }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -86,6 +86,12 @@ export function Icon({ name, className = "h-4 w-4" }: { name: "map" | "farm" | "
       {name === "location" && <path {...p} d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />}
       {name === "plus" && <path {...p} d="M12 5v14M5 12h14" />}
       {name === "bell" && <path {...p} d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Zm4 4a2 2 0 0 0 4 0" />}
+      {name === "home" && <path {...p} d="M4 11.5 12 5l8 6.5M6 10.5V20h12v-9.5M10 20v-5h4v5" />}
+      {name === "cloud" && <path {...p} d="M7 18a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17.5 18H7Z" />}
+      {name === "rain" && <path {...p} d="M7 14a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17.5 14H7Zm2 3v2m4-2v3m4-3v2" />}
+      {name === "bug" && <path {...p} d="M12 19a5 5 0 0 0 5-5v-2a5 5 0 0 0-10 0v2a5 5 0 0 0 5 5Zm0-12V5m-3 2L7.5 5.5M15 7l1.5-1.5M7 13H4m16 0h-3M7.5 16.5 5 18m11.5-1.5L19 18M12 11v8" />}
+      {name === "trend" && <path {...p} d="M3 17l6-6 4 4 8-8m-6 0h6v6" />}
+      {name === "search" && <path {...p} d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4" />}
     </svg>
   );
 }

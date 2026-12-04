@@ -139,6 +139,8 @@ def fetch_vilage_fcst(key: str, nx: int, ny: int, base: Optional[tuple[str, str]
                 rain_hours=rain_hours,
                 wind=mean(v["WSD"]) if v.get("WSD") else None,
                 is_forecast=True,
+                fc_source="short",
+                pop=max(v["POP"]) if v.get("POP") else None,
             )
         )
     return out
@@ -284,6 +286,8 @@ def extend_forecast(observed: list[DailyWeather], forecast: list[DailyWeather], 
             date=d, tavg=tavg, tmax=tmax, tmin=tmin, rh=avg("rh"),
             rain=wet_rain if wet else 0.0, rain_hours=6.0 if wet else 0.0,
             sunshine=avg("sunshine"), is_forecast=True,
+            fc_source="mid" if m is not None else "fill",
+            pop=m.rain_prob if m is not None else None,
         ))
         d += timedelta(days=1)
     return series

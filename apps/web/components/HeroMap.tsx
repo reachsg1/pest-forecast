@@ -25,10 +25,20 @@ export default function HeroMap(props: HeroMapProps) {
   const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
-    fetch("/geo/sigungu.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((g) => g && setGeo(g))
-      .catch(() => {});
+    // 휴대폰 폭의 홈은 메뉴형(MobileHome)이라 이 지도가 보이지 않는다 — 화면이 넓어질 때까지 경계 파일을 받지 않는다
+    const wide = window.matchMedia?.("(min-width: 768px)");
+    let started = false;
+    const load = () => {
+      if (started || (wide && !wide.matches)) return;
+      started = true;
+      fetch("/geo/sigungu.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((g) => g && setGeo(g))
+        .catch(() => {});
+    };
+    load();
+    wide?.addEventListener("change", load);
+    return () => wide?.removeEventListener("change", load);
   }, []);
 
   useEffect(() => {

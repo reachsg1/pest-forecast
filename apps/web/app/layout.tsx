@@ -3,6 +3,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileTabBar from "@/components/MobileTabBar";
 import { getStatus } from "@/lib/data";
 import { fmtDate } from "@/lib/format";
 import { headers } from "next/headers";
@@ -28,7 +29,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const sub = h.get(SUB_HEADER) ?? "";
   return (
     <html lang="ko">
-      <body className="flex min-h-screen flex-col">
+      {/* 휴대폰 폭에서는 하단 바로가기(MobileTabBar, 높이 3.5rem)가 내용을 가리지 않게 아래를 비운다 */}
+      <body className={`flex min-h-screen flex-col ${role ? "pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0" : ""}`}>
         <Header demo={status?.mode === "demo"} role={role} kakaoNo={sub.startsWith("k") ? sub.slice(1) : ""} />
         {status && !status.ok && (
           <div role="status" className="border-b border-red-100 bg-red-50 px-4 py-2 text-center text-sm text-red-700">
@@ -39,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer generatedAt={status?.generated_at} issuedDate={status?.issued_date} isAdmin={role === "admin"} />
+        {role && <MobileTabBar />}
       </body>
     </html>
   );
