@@ -276,6 +276,29 @@
   }
  },
  {
+  "spot_code": "656933A001",
+  "name": "거제시 거제면",
+  "lat": 34.855319,
+  "lon": 128.581666,
+  "altitude": 41.0,
+  "sigungu": "경남 거제시 거제면 거제남서로 3577(거제시농업개발원)",
+  "zone_code": "16",
+  "raw": {
+   "no": "13",
+   "Obsr_Spot_Code": "656933A001",
+   "Obsr_Spot_Nm": "거제시 거제면",
+   "Do_Se_Code": "7",
+   "Mgc_Code": "106",
+   "Clmt_Zone_Code": "16",
+   "Comm_Mthd_Code": "1",
+   "Instl_La": "34.8553190000000",
+   "Instl_Lo": "128.5816660000000",
+   "Instl_Al": "41.0",
+   "Instl_Adres": "경남 거제시 거제면 거제남서로 3577(거제시농업개발원)",
+   "Obsr_Begin_Datetm": "2010-11-04"
+  }
+ },
+ {
   "spot_code": "456871A001",
   "name": "안성시 보개면",
   "lat": 37.0239266061455,
@@ -284,7 +307,7 @@
   "sigungu": "경기도 안성시 보개면 보개원삼로 219",
   "zone_code": "13",
   "raw": {
-   "no": "13",
+   "no": "14",
    "Obsr_Spot_Code": "456871A001",
    "Obsr_Spot_Nm": "안성시 보개면",
    "Do_Se_Code": "0",
@@ -307,7 +330,7 @@
   "sigungu": "경기도 양주시 은현면 그루고개로 221번길 252",
   "zone_code": "6",
   "raw": {
-   "no": "14",
+   "no": "15",
    "Obsr_Spot_Code": "482841A001",
    "Obsr_Spot_Nm": "양주시 은현면",
    "Do_Se_Code": "0",
@@ -330,7 +353,7 @@
   "sigungu": "경기도 여주군 여주읍 상거리 5-6",
   "zone_code": "7",
   "raw": {
-   "no": "15",
+   "no": "16",
    "Obsr_Spot_Code": "469803A001",
    "Obsr_Spot_Nm": "여주시 상거동",
    "Do_Se_Code": "0",
@@ -353,7 +376,7 @@
   "sigungu": "경기도 양평군 양평읍 농업기술센터길 37",
   "zone_code": "6",
   "raw": {
-   "no": "16",
+   "no": "17",
    "Obsr_Spot_Code": "476801A001",
    "Obsr_Spot_Nm": "양평군 양평읍",
    "Do_Se_Code": "0",
@@ -376,7 +399,7 @@
   "sigungu": "경기도 연천군 연천읍 동막리 431-12(연천로 42번길)",
   "zone_code": "13",
   "raw": {
-   "no": "17",
+   "no": "18",
    "Obsr_Spot_Code": "486803A001",
    "Obsr_Spot_Nm": "연천군 연천읍",
    "Do_Se_Code": "0",
@@ -399,7 +422,7 @@
   "sigungu": "경기도 용인시 처인구 원삼면 농촌파크로 80",
   "zone_code": "7",
   "raw": {
-   "no": "18",
+   "no": "19",
    "Obsr_Spot_Code": "449872A001",
    "Obsr_Spot_Nm": "용인시 처인구",
    "Do_Se_Code": "0",
@@ -422,7 +445,7 @@
   "sigungu": "충남 당진군 당진읍 구봉로 46",
   "zone_code": "13",
   "raw": {
-   "no": "19",
+   "no": "20",
    "Obsr_Spot_Code": "343808A001",
    "Obsr_Spot_Nm": "당진시 당진읍",
    "Do_Se_Code": "3",
@@ -445,7 +468,7 @@
   "sigungu": "충북 영동군 심천면 약목리 282번지 실증시험포",
   "zone_code": "4",
   "raw": {
-   "no": "20",
+   "no": "21",
    "Obsr_Spot_Code": "370853A001",
    "Obsr_Spot_Nm": "영동군 심천면",
    "Do_Se_Code": "2",
@@ -468,7 +491,7 @@
   "sigungu": "경기도 고양시 일산서구 구산동 1942",
   "zone_code": "13",
   "raw": {
-   "no": "21",
+   "no": "22",
    "Obsr_Spot_Code": "411801A001",
    "Obsr_Spot_Nm": "고양시 구산동",
    "Do_Se_Code": "0",
@@ -491,7 +514,7 @@
   "sigungu": "경기도 가평군 가평읍 아랫마장길 59",
   "zone_code": "6",
   "raw": {
-   "no": "22",
+   "no": "23",
    "Obsr_Spot_Code": "477802A001",
    "Obsr_Spot_Nm": "가평군 가평읍",
    "Do_Se_Code": "0",
@@ -514,7 +537,7 @@
   "sigungu": "수원시 권선구 서둔동 1-22",
   "zone_code": "13",
   "raw": {
-   "no": "23",
+   "no": "24",
    "Obsr_Spot_Code": "441707D001",
    "Obsr_Spot_Nm": "수원시 서둔동",
    "Do_Se_Code": "0",
@@ -537,7 +560,7 @@
   "sigungu": "경기도 연천군 신서면 도신리 146-8",
   "zone_code": "13",
   "raw": {
-   "no": "24",
+   "no": "25",
    "Obsr_Spot_Code": "486831E011",
    "Obsr_Spot_Nm": "연천군 신서면",
    "Do_Se_Code": "0",
@@ -560,7 +583,7 @@
   "sigungu": "경기도 김포시 월곶면 오리정로 13",
   "zone_code": "13",
   "raw": {
-   "no": "25",
+   "no": "26",
    "Obsr_Spot_Code": "415743A001",
    "Obsr_Spot_Nm": "김포시 월곶면",
    "Do_Se_Code": "0",
@@ -583,7 +606,7 @@
   "sigungu": "경기도 화성시 마도면 해운로 630번길 13",
   "zone_code": "13",
   "raw": {
-   "no": "26",
+   "no": "27",
    "Obsr_Spot_Code": "018544F032",
    "Obsr_Spot_Nm": "화성시 마도면",
    "Do_Se_Code": "0",
@@ -606,7 +629,7 @@
   "sigungu": "경기도 남양주시 진건읍 사릉로 234-46",
   "zone_code": "13",
   "raw": {
-   "no": "27",
+   "no": "28",
    "Obsr_Spot_Code": "472830A001",
    "Obsr_Spot_Nm": "남양주 진건읍",
    "Do_Se_Code": "0",
@@ -629,7 +652,7 @@
   "sigungu": "경기도 시흥시 하중동 224-1",
   "zone_code": "13",
   "raw": {
-   "no": "28",
+   "no": "29",
    "Obsr_Spot_Code": "429843A001",
    "Obsr_Spot_Nm": "시흥시 하중동",
    "Do_Se_Code": "0",
@@ -652,7 +675,7 @@
   "sigungu": "경기 이천시 장호원읍 송산리 453-1",
   "zone_code": "7",
   "raw": {
-   "no": "29",
+   "no": "30",
    "Obsr_Spot_Code": "017414F020",
    "Obsr_Spot_Nm": "이천시 장호원",
    "Do_Se_Code": "0",
@@ -675,7 +698,7 @@
   "sigungu": "경상북도 상주시 낙동면 낙동리 209-1",
   "zone_code": "11",
   "raw": {
-   "no": "30",
+   "no": "31",
    "Obsr_Spot_Code": "037251A006",
    "Obsr_Spot_Nm": "상주시 낙동면",
    "Do_Se_Code": "6",
@@ -698,7 +721,7 @@
   "sigungu": "충북 진천군 진천읍  삼덕1길 45-16",
   "zone_code": "8",
   "raw": {
-   "no": "31",
+   "no": "32",
    "Obsr_Spot_Code": "365803A001",
    "Obsr_Spot_Nm": "진천군 진천읍",
    "Do_Se_Code": "2",
@@ -721,7 +744,7 @@
   "sigungu": "충청남도 천안시 서북구 직산읍 돌실길 73 ,  이팜스",
   "zone_code": "13",
   "raw": {
-   "no": "32",
+   "no": "33",
    "Obsr_Spot_Code": "031028F034",
    "Obsr_Spot_Nm": "천안시 직산읍",
    "Do_Se_Code": "3",
@@ -744,7 +767,7 @@
   "sigungu": "경북 영천시 금호읍 가라골1길 77-11",
   "zone_code": "11",
   "raw": {
-   "no": "33",
+   "no": "34",
    "Obsr_Spot_Code": "038882F017",
    "Obsr_Spot_Nm": "영천시 금호읍",
    "Do_Se_Code": "6",
@@ -767,7 +790,7 @@
   "sigungu": "나주시 봉황면 욱곡리 654-5",
   "zone_code": "10",
   "raw": {
-   "no": "34",
+   "no": "35",
    "Obsr_Spot_Code": "520853A003",
    "Obsr_Spot_Nm": "나주시 봉황면",
    "Do_Se_Code": "5",
@@ -790,7 +813,7 @@
   "sigungu": "경상북도 문경시 창리강변길47  (흥덕동)",
   "zone_code": "11",
   "raw": {
-   "no": "35",
+   "no": "36",
    "Obsr_Spot_Code": "745230A001",
    "Obsr_Spot_Nm": "문경시 흥덕동",
    "Do_Se_Code": "6",
@@ -813,7 +836,7 @@
   "sigungu": "경기도 광주시 이배재로 209-5",
   "zone_code": "7",
   "raw": {
-   "no": "36",
+   "no": "37",
    "Obsr_Spot_Code": "464030A001",
    "Obsr_Spot_Nm": "광주시 목현동",
    "Do_Se_Code": "0",
@@ -836,7 +859,7 @@
   "sigungu": "경기도 고양시 덕양구 고양대로 1695  (원흥동)",
   "zone_code": "13",
   "raw": {
-   "no": "37",
+   "no": "38",
    "Obsr_Spot_Code": "412040A002",
    "Obsr_Spot_Nm": "고양시 덕양구",
    "Do_Se_Code": "0",
@@ -859,7 +882,7 @@
   "sigungu": "의성군 의성읍 상리리 133-6",
   "zone_code": "11",
   "raw": {
-   "no": "38",
+   "no": "39",
    "Obsr_Spot_Code": "037339B009",
    "Obsr_Spot_Nm": "의성군 의성읍",
    "Do_Se_Code": "6",
@@ -882,7 +905,7 @@
   "sigungu": "충청북도 청원군 남일면 단재로 480",
   "zone_code": "8",
   "raw": {
-   "no": "39",
+   "no": "40",
    "Obsr_Spot_Code": "363844A001",
    "Obsr_Spot_Nm": "청주시 남일면",
    "Do_Se_Code": "2",
@@ -905,7 +928,7 @@
   "sigungu": "충남 논산시 광석면 이사리 389-1",
   "zone_code": "14",
   "raw": {
-   "no": "40",
+   "no": "41",
    "Obsr_Spot_Code": "320862A001",
    "Obsr_Spot_Nm": "논산시 광석면",
    "Do_Se_Code": "3",
@@ -928,7 +951,7 @@
   "sigungu": "경기도 파주시 아동동 91-6",
   "zone_code": "13",
   "raw": {
-   "no": "41",
+   "no": "42",
    "Obsr_Spot_Code": "413813A001",
    "Obsr_Spot_Nm": "파주시 아동동",
    "Do_Se_Code": "0",
@@ -951,7 +974,7 @@
   "sigungu": "경기도 포천시 신북면 틀못이길 11-88",
   "zone_code": "6",
   "raw": {
-   "no": "42",
+   "no": "43",
    "Obsr_Spot_Code": "487915A001",
    "Obsr_Spot_Nm": "포천시 신북면",
    "Do_Se_Code": "0",
@@ -974,7 +997,7 @@
   "sigungu": "강원도 평창군 대화면 신리 1995-12 서울대학교 평창캠퍼스 내",
   "zone_code": "2",
   "raw": {
-   "no": "43",
+   "no": "44",
    "Obsr_Spot_Code": "232815E001",
    "Obsr_Spot_Nm": "평창군 운교리",
    "Do_Se_Code": "1",
@@ -997,7 +1020,7 @@
   "sigungu": "강원도 강릉시 왕산면 대기4리 안반덕이",
   "zone_code": "1",
   "raw": {
-   "no": "44",
+   "no": "45",
    "Obsr_Spot_Code": "210913E001",
    "Obsr_Spot_Nm": "강릉 안반덕이",
    "Do_Se_Code": "1",
@@ -1020,7 +1043,7 @@
   "sigungu": "강원도 태백시 하사미동 524-87  귀네미골마을회관 앞",
   "zone_code": "2",
   "raw": {
-   "no": "45",
+   "no": "46",
    "Obsr_Spot_Code": "235270E001",
    "Obsr_Spot_Nm": "태백 귀네미골",
    "Do_Se_Code": "1",
@@ -1043,7 +1066,7 @@
   "sigungu": "강원도 평창군 진부면 간평1리 774번지",
   "zone_code": "1",
   "raw": {
-   "no": "46",
+   "no": "47",
    "Obsr_Spot_Code": "232941E001",
    "Obsr_Spot_Nm": "평창군 진부면",
    "Do_Se_Code": "1",
@@ -1066,7 +1089,7 @@
   "sigungu": "강원도 홍천군 내면 자운리 813-0",
   "zone_code": "1",
   "raw": {
-   "no": "47",
+   "no": "48",
    "Obsr_Spot_Code": "250845E001",
    "Obsr_Spot_Nm": "홍천군 자운리",
    "Do_Se_Code": "1",
@@ -1089,7 +1112,7 @@
   "sigungu": "강원도 동해시 북평동 274-18",
   "zone_code": "18",
   "raw": {
-   "no": "48",
+   "no": "49",
    "Obsr_Spot_Code": "240813A001",
    "Obsr_Spot_Nm": "동해시 북평동",
    "Do_Se_Code": "1",
@@ -1112,7 +1135,7 @@
   "sigungu": "강원도 삼척시 미로면 하거노리 435",
   "zone_code": "18",
   "raw": {
-   "no": "49",
+   "no": "50",
    "Obsr_Spot_Code": "245825A002",
    "Obsr_Spot_Nm": "삼척시 미로면",
    "Do_Se_Code": "1",
@@ -1135,7 +1158,7 @@
   "sigungu": "강원도 삼척시 근덕면 교가리 412-6",
   "zone_code": "18",
   "raw": {
-   "no": "50",
+   "no": "51",
    "Obsr_Spot_Code": "245832A001",
    "Obsr_Spot_Nm": "삼척시 근덕면",
    "Do_Se_Code": "1",
@@ -1158,7 +1181,7 @@
   "sigungu": "강원도 속초시 대포동 159-13",
   "zone_code": "17",
   "raw": {
-   "no": "51",
+   "no": "52",
    "Obsr_Spot_Code": "217060A001",
    "Obsr_Spot_Nm": "속초시 대포동",
    "Do_Se_Code": "1",
@@ -1181,7 +1204,7 @@
   "sigungu": "강원도 양구군 해안면 만대리 2524",
   "zone_code": "1",
   "raw": {
-   "no": "52",
+   "no": "53",
    "Obsr_Spot_Code": "255840A001",
    "Obsr_Spot_Nm": "양구군 만대리",
    "Do_Se_Code": "1",
@@ -1204,7 +1227,7 @@
   "sigungu": "강원도 양구군 해안면 후리 519",
   "zone_code": "1",
   "raw": {
-   "no": "53",
+   "no": "54",
    "Obsr_Spot_Code": "255840A002",
    "Obsr_Spot_Nm": "양구군 후리",
    "Do_Se_Code": "1",
@@ -1227,7 +1250,7 @@
   "sigungu": "강원도 양양군 양양읍 송암리 683-9",
   "zone_code": "17",
   "raw": {
-   "no": "54",
+   "no": "55",
    "Obsr_Spot_Code": "215821A001",
    "Obsr_Spot_Nm": "양양군 양양읍",
    "Do_Se_Code": "1",
@@ -1250,7 +1273,7 @@
   "sigungu": "강원도 영월군 영월읍 덕포리 955-2",
   "zone_code": "3",
   "raw": {
-   "no": "55",
+   "no": "56",
    "Obsr_Spot_Code": "230802A001",
    "Obsr_Spot_Nm": "영월군 영월읍",
    "Do_Se_Code": "1",
@@ -1273,7 +1296,7 @@
   "sigungu": "강원도 원주시 흥업면 흥업리 1576-12",
   "zone_code": "3",
   "raw": {
-   "no": "56",
+   "no": "57",
    "Obsr_Spot_Code": "220844A001",
    "Obsr_Spot_Nm": "원주시 흥업면",
    "Do_Se_Code": "1",
@@ -1296,7 +1319,7 @@
   "sigungu": "경기도 화성시 장안면 풍무길80번길 53-20",
   "zone_code": "13",
   "raw": {
-   "no": "57",
+   "no": "58",
    "Obsr_Spot_Code": "445891A001",
    "Obsr_Spot_Nm": "화성시 장안면",
    "Do_Se_Code": "0",
@@ -1319,7 +1342,7 @@
   "sigungu": "경기도 평택시 오성면 청오로 33-58",
   "zone_code": "13",
   "raw": {
-   "no": "58",
+   "no": "59",
    "Obsr_Spot_Code": "451873A001",
    "Obsr_Spot_Nm": "평택시 오성면",
    "Do_Se_Code": "0",
@@ -1342,7 +1365,7 @@
   "sigungu": "강원도 정선군 북평면 남평1리 1270-6",
   "zone_code": "2",
   "raw": {
-   "no": "59",
+   "no": "60",
    "Obsr_Spot_Code": "233852A001",
    "Obsr_Spot_Nm": "정선군 정선읍",
    "Do_Se_Code": "1",
@@ -1365,7 +1388,7 @@
   "sigungu": "강원도 정선군 임계면 임계리 658-6",
   "zone_code": "2",
   "raw": {
-   "no": "60",
+   "no": "61",
    "Obsr_Spot_Code": "233852A002",
    "Obsr_Spot_Nm": "정선군 임계면",
    "Do_Se_Code": "1",
@@ -1388,7 +1411,7 @@
   "sigungu": "강원도 철원군 동송읍 장흥3리",
   "zone_code": "6",
   "raw": {
-   "no": "61",
+   "no": "62",
    "Obsr_Spot_Code": "269811A001",
    "Obsr_Spot_Nm": "철원군 동송읍",
    "Do_Se_Code": "1",
@@ -1411,7 +1434,7 @@
   "sigungu": "강원도 춘천시 신북읍 신북로 102",
   "zone_code": "6",
   "raw": {
-   "no": "62",
+   "no": "63",
    "Obsr_Spot_Code": "200821A001",
    "Obsr_Spot_Nm": "춘천시 신북읍",
    "Do_Se_Code": "1",
@@ -1434,7 +1457,7 @@
   "sigungu": "강원도 태백시 황지동 288-5",
   "zone_code": "2",
   "raw": {
-   "no": "63",
+   "no": "64",
    "Obsr_Spot_Code": "235802A001",
    "Obsr_Spot_Nm": "태백시 황지동",
    "Do_Se_Code": "1",
@@ -1457,7 +1480,7 @@
   "sigungu": "강원도 평창군 평창읍 여만길 46",
   "zone_code": "2",
   "raw": {
-   "no": "64",
+   "no": "65",
    "Obsr_Spot_Code": "232803A001",
    "Obsr_Spot_Nm": "평창군 여만리",
    "Do_Se_Code": "1",
@@ -1480,7 +1503,7 @@
   "sigungu": "강원도 홍천군 북방면 화동리 481",
   "zone_code": "6",
   "raw": {
-   "no": "65",
+   "no": "66",
    "Obsr_Spot_Code": "250802A001",
    "Obsr_Spot_Nm": "홍천군 화동리",
    "Do_Se_Code": "1",
@@ -1503,7 +1526,7 @@
   "sigungu": "강원도 화천군 화천읍 상리 531 화천군농업기술센터 실습",
   "zone_code": "6",
   "raw": {
-   "no": "66",
+   "no": "67",
    "Obsr_Spot_Code": "209802A001",
    "Obsr_Spot_Nm": "화천군 화천읍",
    "Do_Se_Code": "1",
@@ -1526,7 +1549,7 @@
   "sigungu": "강원도 횡성군 공근면 학담2리 784-3",
   "zone_code": "7",
   "raw": {
-   "no": "67",
+   "no": "68",
    "Obsr_Spot_Code": "225874A001",
    "Obsr_Spot_Nm": "횡성군 공근면",
    "Do_Se_Code": "1",
@@ -1549,7 +1572,7 @@
   "sigungu": "충북 음성군 소이면 봉전리 777",
   "zone_code": "8",
   "raw": {
-   "no": "68",
+   "no": "69",
    "Obsr_Spot_Code": "269804A001",
    "Obsr_Spot_Nm": "음성군 소이면",
    "Do_Se_Code": "2",
@@ -1572,7 +1595,7 @@
   "sigungu": "충청북도 제천시 봉양읍 제천북로3길 20",
   "zone_code": "3",
   "raw": {
-   "no": "69",
+   "no": "70",
    "Obsr_Spot_Code": "390874A001",
    "Obsr_Spot_Nm": "제천시 봉양읍",
    "Do_Se_Code": "2",
@@ -1595,7 +1618,7 @@
   "sigungu": "충북 충주시 달천동 672-2",
   "zone_code": "8",
   "raw": {
-   "no": "70",
+   "no": "71",
    "Obsr_Spot_Code": "380959A001",
    "Obsr_Spot_Nm": "충주시 달천동",
    "Do_Se_Code": "2",
@@ -1618,7 +1641,7 @@
   "sigungu": "충청남도 계룡시 두마면 사계로 177",
   "zone_code": "4",
   "raw": {
-   "no": "71",
+   "no": "72",
    "Obsr_Spot_Code": "321916A001",
    "Obsr_Spot_Nm": "계룡시 두마면",
    "Do_Se_Code": "3",
@@ -1641,7 +1664,7 @@
   "sigungu": "충청남도 공주시 우성면 내산목천길 52-15",
   "zone_code": "13",
   "raw": {
-   "no": "72",
+   "no": "73",
    "Obsr_Spot_Code": "032528A001",
    "Obsr_Spot_Nm": "공주시 우성면",
    "Do_Se_Code": "3",
@@ -1664,7 +1687,7 @@
   "sigungu": "강원도 정선군 신동읍 덕천리 산137",
   "zone_code": "2",
   "raw": {
-   "no": "73",
+   "no": "74",
    "Obsr_Spot_Code": "026136A003",
    "Obsr_Spot_Nm": "정선군 신동읍",
    "Do_Se_Code": "1",
@@ -1687,7 +1710,7 @@
   "sigungu": "충남 금산군 금성면 의총길 90",
   "zone_code": "4",
   "raw": {
-   "no": "74",
+   "no": "75",
    "Obsr_Spot_Code": "312831A001",
    "Obsr_Spot_Nm": "금산군 금성면",
    "Do_Se_Code": "3",
@@ -1710,7 +1733,7 @@
   "sigungu": "충북 충주시 안림동 37",
   "zone_code": "8",
   "raw": {
-   "no": "75",
+   "no": "76",
    "Obsr_Spot_Code": "027486F033",
    "Obsr_Spot_Nm": "충주시 안림동",
    "Do_Se_Code": "2",
@@ -1733,7 +1756,7 @@
   "sigungu": "강원특별자치도 인제군 인제읍 덕산리 1008-1",
   "zone_code": "2",
   "raw": {
-   "no": "76",
+   "no": "77",
    "Obsr_Spot_Code": "252805A001",
    "Obsr_Spot_Nm": "인제군 인제읍",
    "Do_Se_Code": "1",
@@ -1756,7 +1779,7 @@
   "sigungu": "충청북도 옥천군 옥천읍 옥천동이로 234",
   "zone_code": "4",
   "raw": {
-   "no": "77",
+   "no": "78",
    "Obsr_Spot_Code": "373805A001",
    "Obsr_Spot_Nm": "옥천군 옥천읍",
    "Do_Se_Code": "2",
@@ -1779,7 +1802,7 @@
   "sigungu": "충남 보령시 주포면 주교리 422-5",
   "zone_code": "13",
   "raw": {
-   "no": "78",
+   "no": "79",
    "Obsr_Spot_Code": "355831A001",
    "Obsr_Spot_Nm": "보령시 주교면",
    "Do_Se_Code": "3",
@@ -1802,7 +1825,7 @@
   "sigungu": "충청남도 천안시 동남구 목천읍 목천안터1길 15",
   "zone_code": "8",
   "raw": {
-   "no": "79",
+   "no": "80",
    "Obsr_Spot_Code": "330846A001",
    "Obsr_Spot_Nm": "천안시 목천읍",
    "Do_Se_Code": "3",
@@ -1825,7 +1848,7 @@
   "sigungu": "충남 천안시 서북구 성환읍 안궁리 424",
   "zone_code": "13",
   "raw": {
-   "no": "80",
+   "no": "81",
    "Obsr_Spot_Code": "031004A002",
    "Obsr_Spot_Nm": "천안시 성환읍",
    "Do_Se_Code": "3",
@@ -1848,7 +1871,7 @@
   "sigungu": "충청남도 홍성군 홍성읍 갈산면 동산리 843",
   "zone_code": "13",
   "raw": {
-   "no": "81",
+   "no": "82",
    "Obsr_Spot_Code": "350808A001",
    "Obsr_Spot_Nm": "홍성군 홍성읍",
    "Do_Se_Code": "3",
@@ -1871,7 +1894,7 @@
   "sigungu": "전라북도 남원시 운봉읍 황산로 1067",
   "zone_code": "9",
   "raw": {
-   "no": "82",
+   "no": "83",
    "Obsr_Spot_Code": "590834E001",
    "Obsr_Spot_Nm": "남원시 운봉읍",
    "Do_Se_Code": "4",
@@ -1894,7 +1917,7 @@
   "sigungu": "전라북도 부안군 계화면 간재로 692",
   "zone_code": "14",
   "raw": {
-   "no": "83",
+   "no": "84",
    "Obsr_Spot_Code": "579824E001",
    "Obsr_Spot_Nm": "부안군 계화면",
    "Do_Se_Code": "4",
@@ -1917,7 +1940,7 @@
   "sigungu": "전라북도 전주시 완주군 이서면 국립농업과학원",
   "zone_code": "14",
   "raw": {
-   "no": "84",
+   "no": "85",
    "Obsr_Spot_Code": "323891D002",
    "Obsr_Spot_Nm": "완주군 이서면",
    "Do_Se_Code": "4",
@@ -1940,7 +1963,7 @@
   "sigungu": "전북 군산시 개정면 운회길 32",
   "zone_code": "14",
   "raw": {
-   "no": "85",
+   "no": "86",
    "Obsr_Spot_Code": "054065A001",
    "Obsr_Spot_Nm": "군산시 개정면",
    "Do_Se_Code": "4",
@@ -1963,7 +1986,7 @@
   "sigungu": "전북 김제시 부량면 신용리 301-2 김제시농업기술센터 예찰포",
   "zone_code": "14",
   "raw": {
-   "no": "86",
+   "no": "87",
    "Obsr_Spot_Code": "576040A001",
    "Obsr_Spot_Nm": "김제시 부량면",
    "Do_Se_Code": "4",
@@ -1986,7 +2009,7 @@
   "sigungu": "전라북도 남원시 이백면 서곡리 627-7",
   "zone_code": "9",
   "raw": {
-   "no": "87",
+   "no": "88",
    "Obsr_Spot_Code": "590823A001",
    "Obsr_Spot_Nm": "남원시 이백면",
    "Do_Se_Code": "4",
@@ -2009,7 +2032,7 @@
   "sigungu": "전북 무주군 한풍루로 416 무주군농업기술센터",
   "zone_code": "4",
   "raw": {
-   "no": "88",
+   "no": "89",
    "Obsr_Spot_Code": "588802A001",
    "Obsr_Spot_Nm": "무주군 무주읍",
    "Do_Se_Code": "4",
@@ -2032,7 +2055,7 @@
   "sigungu": "전라북도 순창군 구림면 삭골길 56-1",
   "zone_code": "9",
   "raw": {
-   "no": "89",
+   "no": "90",
    "Obsr_Spot_Code": "595870A001",
    "Obsr_Spot_Nm": "순창군 구림면",
    "Do_Se_Code": "4",
@@ -2055,7 +2078,7 @@
   "sigungu": "충청남도 부여군 규암면 흥수로 488",
   "zone_code": "14",
   "raw": {
-   "no": "90",
+   "no": "91",
    "Obsr_Spot_Code": "323814A001",
    "Obsr_Spot_Nm": "부여군 규암면",
    "Do_Se_Code": "3",
@@ -2078,7 +2101,7 @@
   "sigungu": "충남 예산군 신암면 종경리 281-22",
   "zone_code": "13",
   "raw": {
-   "no": "91",
+   "no": "92",
    "Obsr_Spot_Code": "340861A001",
    "Obsr_Spot_Nm": "예산군 신암면",
    "Do_Se_Code": "3",
@@ -2101,7 +2124,7 @@
   "sigungu": "전북 장수군 장수읍 개정리 238-66",
   "zone_code": "4",
   "raw": {
-   "no": "92",
+   "no": "93",
    "Obsr_Spot_Code": "055640F028",
    "Obsr_Spot_Nm": "장수군 개정리",
    "Do_Se_Code": "4",
@@ -2124,7 +2147,7 @@
   "sigungu": "전북 완주군 이서면 반교리 산 126",
   "zone_code": "14",
   "raw": {
-   "no": "93",
+   "no": "94",
    "Obsr_Spot_Code": "055365F016",
    "Obsr_Spot_Nm": "완주군 반교리",
    "Do_Se_Code": "4",
@@ -2147,7 +2170,7 @@
   "sigungu": "충청남도 태안군 태안읍 송암로 523",
   "zone_code": "13",
   "raw": {
-   "no": "94",
+   "no": "95",
    "Obsr_Spot_Code": "357903A001",
    "Obsr_Spot_Nm": "태안군 태안읍",
    "Do_Se_Code": "3",
@@ -2170,7 +2193,7 @@
   "sigungu": "전라북도 완주군 고산면 고산천로 720-45",
   "zone_code": "4",
   "raw": {
-   "no": "95",
+   "no": "96",
    "Obsr_Spot_Code": "565862A001",
    "Obsr_Spot_Nm": "완주군 고산면",
    "Do_Se_Code": "4",
@@ -2193,7 +2216,7 @@
   "sigungu": "전북 익산시 익산대로 1366-20",
   "zone_code": "14",
   "raw": {
-   "no": "96",
+   "no": "97",
    "Obsr_Spot_Code": "570802A001",
    "Obsr_Spot_Nm": "익산시 함열읍",
    "Do_Se_Code": "4",
@@ -2216,7 +2239,7 @@
   "sigungu": "전북 임실군 신평면 대리 1244-6",
   "zone_code": "4",
   "raw": {
-   "no": "97",
+   "no": "98",
    "Obsr_Spot_Code": "566822A001",
    "Obsr_Spot_Nm": "임실군 신평면",
    "Do_Se_Code": "4",
@@ -2239,7 +2262,7 @@
   "sigungu": "전라북도 정읍시 정우면 정우남로 282",
   "zone_code": "14",
   "raw": {
-   "no": "98",
+   "no": "99",
    "Obsr_Spot_Code": "580813A001",
    "Obsr_Spot_Nm": "정읍시 정우면",
    "Do_Se_Code": "4",
@@ -2262,7 +2285,7 @@
   "sigungu": "전라북도 진안군 진안읍 반월리 1409",
   "zone_code": "4",
   "raw": {
-   "no": "99",
+   "no": "100",
    "Obsr_Spot_Code": "567801A002",
    "Obsr_Spot_Nm": "진안군 진안읍",
    "Do_Se_Code": "4",
@@ -2285,7 +2308,7 @@
   "sigungu": "전라남도 강진군 군동면 진흥로 85",
   "zone_code": "15",
   "raw": {
-   "no": "100",
+   "no": "101",
    "Obsr_Spot_Code": "059223A001",
    "Obsr_Spot_Nm": "강진군 군동면",
    "Do_Se_Code": "5",
@@ -2308,7 +2331,7 @@
   "sigungu": "전라남도 고흥군 풍양면 율치리 1504-9",
   "zone_code": "15",
   "raw": {
-   "no": "101",
+   "no": "102",
    "Obsr_Spot_Code": "548912A001",
    "Obsr_Spot_Nm": "고흥군 풍양면",
    "Do_Se_Code": "5",
@@ -2331,7 +2354,7 @@
   "sigungu": "전남 곡성군 오곡면 승법리 180-7",
   "zone_code": "9",
   "raw": {
-   "no": "102",
+   "no": "103",
    "Obsr_Spot_Code": "516821A001",
    "Obsr_Spot_Nm": "곡성군 오곡면",
    "Do_Se_Code": "5",
@@ -2354,7 +2377,7 @@
   "sigungu": "전라남도 구례군 구례읍 동산1길 32",
   "zone_code": "10",
   "raw": {
-   "no": "103",
+   "no": "104",
    "Obsr_Spot_Code": "542805A001",
    "Obsr_Spot_Nm": "구례군 구례읍",
    "Do_Se_Code": "5",
@@ -2377,7 +2400,7 @@
   "sigungu": "전라남도 무안군 청계면 청천리 293-2(무안로 199)",
   "zone_code": "15",
   "raw": {
-   "no": "104",
+   "no": "105",
    "Obsr_Spot_Code": "534833E001",
    "Obsr_Spot_Nm": "무안군 청계면",
    "Do_Se_Code": "5",
@@ -2400,7 +2423,7 @@
   "sigungu": "전라남도 무안군 현경면 현화리 96-21",
   "zone_code": "15",
   "raw": {
-   "no": "105",
+   "no": "106",
    "Obsr_Spot_Code": "534844A001",
    "Obsr_Spot_Nm": "무안군 현경면",
    "Do_Se_Code": "5",
@@ -2423,7 +2446,7 @@
   "sigungu": "전라남도 순천시 주암면 창촌리 50-1",
   "zone_code": "10",
   "raw": {
-   "no": "106",
+   "no": "107",
    "Obsr_Spot_Code": "540814A001",
    "Obsr_Spot_Nm": "순천시 주암면",
    "Do_Se_Code": "5",
@@ -2446,7 +2469,7 @@
   "sigungu": "전라남도 신안군 압해읍 동서리 520(압해로 1042)",
   "zone_code": "15",
   "raw": {
-   "no": "107",
+   "no": "108",
    "Obsr_Spot_Code": "535812A001",
    "Obsr_Spot_Nm": "신안군 압해읍",
    "Do_Se_Code": "5",
@@ -2469,7 +2492,7 @@
   "sigungu": "전라남도 여수시 주동1길 32  (주삼동)",
   "zone_code": "15",
   "raw": {
-   "no": "108",
+   "no": "109",
    "Obsr_Spot_Code": "555130A001",
    "Obsr_Spot_Nm": "여수시 주삼동",
    "Do_Se_Code": "5",
@@ -2492,7 +2515,7 @@
   "sigungu": "전라남도 영광군 군서면 만곡리 184-1",
   "zone_code": "15",
   "raw": {
-   "no": "109",
+   "no": "110",
    "Obsr_Spot_Code": "513842A001",
    "Obsr_Spot_Nm": "영광군 군서면",
    "Do_Se_Code": "5",
@@ -2515,7 +2538,7 @@
   "sigungu": "전남 영암군 덕진면 장선리 676-1(금호길 11)",
   "zone_code": "15",
   "raw": {
-   "no": "110",
+   "no": "111",
    "Obsr_Spot_Code": "526821A001",
    "Obsr_Spot_Nm": "영암군 덕진면",
    "Do_Se_Code": "5",
@@ -2538,7 +2561,7 @@
   "sigungu": "전라남도 장성군 장성읍 단풍로 220",
   "zone_code": "10",
   "raw": {
-   "no": "111",
+   "no": "112",
    "Obsr_Spot_Code": "515804A001",
    "Obsr_Spot_Nm": "장성군 장성읍",
    "Do_Se_Code": "5",
@@ -2561,7 +2584,7 @@
   "sigungu": "전남 나주시 금천면 벽류길 121 나주배연구소",
   "zone_code": "10",
   "raw": {
-   "no": "112",
+   "no": "113",
    "Obsr_Spot_Code": "520821F001",
    "Obsr_Spot_Nm": "나주시 금천면",
    "Do_Se_Code": "5",
@@ -2584,7 +2607,7 @@
   "sigungu": "전라남도 나주시 공산면 남창리 462-9",
   "zone_code": "15",
   "raw": {
-   "no": "113",
+   "no": "114",
    "Obsr_Spot_Code": "520892A001",
    "Obsr_Spot_Nm": "나주시 공산면",
    "Do_Se_Code": "5",
@@ -2607,7 +2630,7 @@
   "sigungu": "전라북도 장수군 장수읍 와동길 55",
   "zone_code": "4",
   "raw": {
-   "no": "114",
+   "no": "115",
    "Obsr_Spot_Code": "597803A001",
    "Obsr_Spot_Nm": "장수군 장수읍",
    "Do_Se_Code": "4",
@@ -2630,7 +2653,7 @@
   "sigungu": "전남 장흥군 장흥읍 건산리 236-6",
   "zone_code": "15",
   "raw": {
-   "no": "115",
+   "no": "116",
    "Obsr_Spot_Code": "529805A001",
    "Obsr_Spot_Nm": "장흥군 장흥읍",
    "Do_Se_Code": "5",
@@ -2653,7 +2676,7 @@
   "sigungu": "전라남도 나주시 산포면 산제리 326-1",
   "zone_code": "10",
   "raw": {
-   "no": "116",
+   "no": "117",
    "Obsr_Spot_Code": "535873B003",
    "Obsr_Spot_Nm": "나주시 산포면",
    "Do_Se_Code": "5",
@@ -2676,7 +2699,7 @@
   "sigungu": "전라남도 완도읍 청해진로 1251길 48-20",
   "zone_code": "15",
   "raw": {
-   "no": "117",
+   "no": "118",
    "Obsr_Spot_Code": "537807B004",
    "Obsr_Spot_Nm": "완도군 완도읍",
    "Do_Se_Code": "5",
@@ -2699,7 +2722,7 @@
   "sigungu": "전라남도 진도군 군내면 송산리 747-1 (가흥로 697)",
   "zone_code": "15",
   "raw": {
-   "no": "118",
+   "no": "119",
    "Obsr_Spot_Code": "539823A001",
    "Obsr_Spot_Nm": "진도군 군내면",
    "Do_Se_Code": "5",
@@ -2722,7 +2745,7 @@
   "sigungu": "전라남도 함평군 학교면 학교화산길 90",
   "zone_code": "15",
   "raw": {
-   "no": "119",
+   "no": "120",
    "Obsr_Spot_Code": "525811A001",
    "Obsr_Spot_Nm": "함평군 학교면",
    "Do_Se_Code": "5",
@@ -2745,7 +2768,7 @@
   "sigungu": "전남 해남군 삼산면 봉학리 99-48 (해남읍 땅끝대로 106)",
   "zone_code": "15",
   "raw": {
-   "no": "120",
+   "no": "121",
    "Obsr_Spot_Code": "536806A001",
    "Obsr_Spot_Nm": "해남군 삼산면",
    "Do_Se_Code": "5",
@@ -2768,7 +2791,7 @@
   "sigungu": "전라남도 화순군 한천면 동가리 29-1",
   "zone_code": "10",
   "raw": {
-   "no": "121",
+   "no": "122",
    "Obsr_Spot_Code": "519822A001",
    "Obsr_Spot_Nm": "화순군 한천면",
    "Do_Se_Code": "5",
@@ -2791,7 +2814,7 @@
   "sigungu": "경상북도 경산시 자인면 계정길 7",
   "zone_code": "11",
   "raw": {
-   "no": "122",
+   "no": "123",
    "Obsr_Spot_Code": "712851A001",
    "Obsr_Spot_Nm": "경산시 자인면",
    "Do_Se_Code": "6",
@@ -2814,7 +2837,7 @@
   "sigungu": "대구시 북구 동호동 189",
   "zone_code": "11",
   "raw": {
-   "no": "123",
+   "no": "124",
    "Obsr_Spot_Code": "041404B001",
    "Obsr_Spot_Nm": "대구시 북구",
    "Do_Se_Code": "11",
@@ -2837,7 +2860,7 @@
   "sigungu": "경북 구미시 선산읍 이문리 862",
   "zone_code": "11",
   "raw": {
-   "no": "124",
+   "no": "125",
    "Obsr_Spot_Code": "730802A001",
    "Obsr_Spot_Nm": "구미시 선산읍",
    "Do_Se_Code": "6",
@@ -2860,7 +2883,7 @@
   "sigungu": "구미시 옥성면 옥관리 59-4",
   "zone_code": "11",
   "raw": {
-   "no": "125",
+   "no": "126",
    "Obsr_Spot_Code": "039102B003",
    "Obsr_Spot_Nm": "구미시 옥성면",
    "Do_Se_Code": "6",
@@ -2883,7 +2906,7 @@
   "sigungu": "경북 영덕군 병곡면 원황1리 767 영덕출장소",
   "zone_code": "18",
   "raw": {
-   "no": "126",
+   "no": "127",
    "Obsr_Spot_Code": "766851E001",
    "Obsr_Spot_Nm": "영덕군 병곡면",
    "Do_Se_Code": "6",
@@ -2906,7 +2929,7 @@
   "sigungu": "경상북도 상주시 화서면 중화로 2161",
   "zone_code": "4",
   "raw": {
-   "no": "127",
+   "no": "128",
    "Obsr_Spot_Code": "741862E001",
    "Obsr_Spot_Nm": "상주시 화서면",
    "Do_Se_Code": "6",
@@ -2929,7 +2952,7 @@
   "sigungu": "경상북도 의성군 점곡면 동변리 825-4",
   "zone_code": "11",
   "raw": {
-   "no": "128",
+   "no": "129",
    "Obsr_Spot_Code": "037322D007",
    "Obsr_Spot_Nm": "의성군 옥산면",
    "Do_Se_Code": "6",
@@ -2952,7 +2975,7 @@
   "sigungu": "경북 영주시 봉현면 두산리 534-2",
   "zone_code": "11",
   "raw": {
-   "no": "129",
+   "no": "130",
    "Obsr_Spot_Code": "036043F024",
    "Obsr_Spot_Nm": "영주시 봉현면",
    "Do_Se_Code": "6",
@@ -2975,7 +2998,7 @@
   "sigungu": "경북 군위군 소보면 위성리 251-4",
   "zone_code": "11",
   "raw": {
-   "no": "130",
+   "no": "131",
    "Obsr_Spot_Code": "039000F026",
    "Obsr_Spot_Nm": "군위군 소보면",
    "Do_Se_Code": "6",
@@ -2998,7 +3021,7 @@
   "sigungu": "전라남도 보성군 보성읍 송재로 354 (녹차연구소)",
   "zone_code": "10",
   "raw": {
-   "no": "131",
+   "no": "132",
    "Obsr_Spot_Code": "546804B001",
    "Obsr_Spot_Nm": "보성군 보성읍",
    "Do_Se_Code": "5",
@@ -3021,7 +3044,7 @@
   "sigungu": "전라남도 해남군 옥천면 용정리길 20",
   "zone_code": "15",
   "raw": {
-   "no": "132",
+   "no": "133",
    "Obsr_Spot_Code": "536824B002",
    "Obsr_Spot_Nm": "해남군 옥천면",
    "Do_Se_Code": "5",
@@ -3044,7 +3067,7 @@
   "sigungu": "경상북도 군위군 효령면 호우로 97(성리 111)",
   "zone_code": "11",
   "raw": {
-   "no": "133",
+   "no": "134",
    "Obsr_Spot_Code": "716823A001",
    "Obsr_Spot_Nm": "군위군 효령면",
    "Do_Se_Code": "6",
@@ -3067,7 +3090,7 @@
   "sigungu": "경상북도 봉화군 석포면 대현리 149-25",
   "zone_code": "2",
   "raw": {
-   "no": "134",
+   "no": "135",
    "Obsr_Spot_Code": "755851A001",
    "Obsr_Spot_Nm": "봉화군 석포면",
    "Do_Se_Code": "6",
@@ -3090,7 +3113,7 @@
   "sigungu": "경북 봉화군 봉성면 금봉리 779",
   "zone_code": "5",
   "raw": {
-   "no": "135",
+   "no": "136",
    "Obsr_Spot_Code": "755851A002",
    "Obsr_Spot_Nm": "봉화군 봉성면",
    "Do_Se_Code": "6",
@@ -3113,7 +3136,7 @@
   "sigungu": "봉화군 봉성면 외삼리 92-1",
   "zone_code": "5",
   "raw": {
-   "no": "136",
+   "no": "137",
    "Obsr_Spot_Code": "036229B007",
    "Obsr_Spot_Nm": "봉화군 외삼리",
    "Do_Se_Code": "6",
@@ -3136,7 +3159,7 @@
   "sigungu": "상주시 공성면 장동리 69",
   "zone_code": "11",
   "raw": {
-   "no": "137",
+   "no": "138",
    "Obsr_Spot_Code": "037268B004",
    "Obsr_Spot_Nm": "상주시 공성면",
    "Do_Se_Code": "6",
@@ -3159,7 +3182,7 @@
   "sigungu": "경상북도 상주시 함창읍 교촌리 413",
   "zone_code": "11",
   "raw": {
-   "no": "138",
+   "no": "139",
    "Obsr_Spot_Code": "742801A005",
    "Obsr_Spot_Nm": "상주시 함창읍",
    "Do_Se_Code": "6",
@@ -3182,7 +3205,7 @@
   "sigungu": "경상북도 상주시 발산로 71  (초산동)",
   "zone_code": "11",
   "raw": {
-   "no": "139",
+   "no": "140",
    "Obsr_Spot_Code": "742290A001",
    "Obsr_Spot_Nm": "상주시 초산동",
    "Do_Se_Code": "6",
@@ -3205,7 +3228,7 @@
   "sigungu": "경상북도 상주시 사벌국면 엄암리 906",
   "zone_code": "11",
   "raw": {
-   "no": "140",
+   "no": "141",
    "Obsr_Spot_Code": "037127A003",
    "Obsr_Spot_Nm": "상주시 사벌국면",
    "Do_Se_Code": "6",
@@ -3228,7 +3251,7 @@
   "sigungu": "경상북도 상주시 모동면 이동리 657",
   "zone_code": "11",
   "raw": {
-   "no": "141",
+   "no": "142",
    "Obsr_Spot_Code": "742912A002",
    "Obsr_Spot_Nm": "상주시 모동면",
    "Do_Se_Code": "6",
@@ -3251,7 +3274,7 @@
   "sigungu": "경상북도 상주시 화북면 상오리 655",
   "zone_code": "11",
   "raw": {
-   "no": "142",
+   "no": "143",
    "Obsr_Spot_Code": "742871A004",
    "Obsr_Spot_Nm": "상주시 화북면",
    "Do_Se_Code": "6",
@@ -3274,7 +3297,7 @@
   "sigungu": "안동시 북후면 도촌리 30-1",
   "zone_code": "5",
   "raw": {
-   "no": "143",
+   "no": "144",
    "Obsr_Spot_Code": "036614B005",
    "Obsr_Spot_Nm": "안동시 북후면",
    "Do_Se_Code": "6",
@@ -3297,7 +3320,7 @@
   "sigungu": "경상북도 성주군 대가면 참별로 2479",
   "zone_code": "11",
   "raw": {
-   "no": "144",
+   "no": "145",
    "Obsr_Spot_Code": "719862A001",
    "Obsr_Spot_Nm": "성주군 대가면",
    "Do_Se_Code": "6",
@@ -3320,7 +3343,7 @@
   "sigungu": "성주군 대가면 대천리 635",
   "zone_code": "9",
   "raw": {
-   "no": "145",
+   "no": "146",
    "Obsr_Spot_Code": "040054B002",
    "Obsr_Spot_Nm": "성주군 대천리",
    "Do_Se_Code": "6",
@@ -3343,7 +3366,7 @@
   "sigungu": "경상북도 안동시 경동로 1484-10  (송천동)",
   "zone_code": "11",
   "raw": {
-   "no": "146",
+   "no": "147",
    "Obsr_Spot_Code": "760380A001",
    "Obsr_Spot_Nm": "안동시 송천동",
    "Do_Se_Code": "6",
@@ -3366,7 +3389,7 @@
   "sigungu": "경상북도 영양군 영양읍 대천리 579-3",
   "zone_code": "5",
   "raw": {
-   "no": "147",
+   "no": "148",
    "Obsr_Spot_Code": "036531B008",
    "Obsr_Spot_Nm": "영양군 대천리",
    "Do_Se_Code": "6",
@@ -3389,7 +3412,7 @@
   "sigungu": "경상북도 영양군 영양읍 영양창수로 323",
   "zone_code": "5",
   "raw": {
-   "no": "148",
+   "no": "149",
    "Obsr_Spot_Code": "764803A001",
    "Obsr_Spot_Nm": "영양군 영양읍",
    "Do_Se_Code": "6",
@@ -3412,7 +3435,7 @@
   "sigungu": "경상북도 영주시 안정면 안풍로 98",
   "zone_code": "11",
   "raw": {
-   "no": "149",
+   "no": "150",
    "Obsr_Spot_Code": "750873A002",
    "Obsr_Spot_Nm": "영주시 안풍리",
    "Do_Se_Code": "6",
@@ -3435,7 +3458,7 @@
   "sigungu": "경상북도 영주시 평은면 평은리 972-18",
   "zone_code": "11",
   "raw": {
-   "no": "150",
+   "no": "151",
    "Obsr_Spot_Code": "750852A006",
    "Obsr_Spot_Nm": "영주시 평은면",
    "Do_Se_Code": "6",
@@ -3458,7 +3481,7 @@
   "sigungu": "경상북도 영주시 부석면 임곡리 593",
   "zone_code": "5",
   "raw": {
-   "no": "151",
+   "no": "152",
    "Obsr_Spot_Code": "750823A005",
    "Obsr_Spot_Nm": "영주시 부석면",
    "Do_Se_Code": "6",
@@ -3481,7 +3504,7 @@
   "sigungu": "경상북도 영주시 풍기읍 백리길151번길 21",
   "zone_code": "11",
   "raw": {
-   "no": "152",
+   "no": "153",
    "Obsr_Spot_Code": "750804A003",
    "Obsr_Spot_Nm": "영주시 풍기읍",
    "Do_Se_Code": "6",
@@ -3504,7 +3527,7 @@
   "sigungu": "경상북도 영주시 안정면 안정로 30",
   "zone_code": "11",
   "raw": {
-   "no": "153",
+   "no": "154",
    "Obsr_Spot_Code": "750873A001",
    "Obsr_Spot_Nm": "영주시 안정로",
    "Do_Se_Code": "6",
@@ -3527,7 +3550,7 @@
   "sigungu": "경상북도 영천시 천문로 622-13  (오미동)",
   "zone_code": "11",
   "raw": {
-   "no": "154",
+   "no": "155",
    "Obsr_Spot_Code": "770270A001",
    "Obsr_Spot_Nm": "영천시 오미동",
    "Do_Se_Code": "6",
@@ -3550,7 +3573,7 @@
   "sigungu": "경북 청송군 부남면 양숙리 609(부남로 798-99)",
   "zone_code": "5",
   "raw": {
-   "no": "155",
+   "no": "156",
    "Obsr_Spot_Code": "037448F025",
    "Obsr_Spot_Nm": "청송군 부남면",
    "Do_Se_Code": "6",
@@ -3573,7 +3596,7 @@
   "sigungu": "경상북도 예천군 예천읍 도효자로 87-56",
   "zone_code": "11",
   "raw": {
-   "no": "156",
+   "no": "157",
    "Obsr_Spot_Code": "757802A001",
    "Obsr_Spot_Nm": "예천군 예천읍",
    "Do_Se_Code": "6",
@@ -3596,7 +3619,7 @@
   "sigungu": "경북 울진군 매화면 매화매실길 76",
   "zone_code": "18",
   "raw": {
-   "no": "157",
+   "no": "158",
    "Obsr_Spot_Code": "767862A001",
    "Obsr_Spot_Nm": "울진군 매화면",
    "Do_Se_Code": "6",
@@ -3619,7 +3642,7 @@
   "sigungu": "경북 의성군 봉양면 경북대로 5225",
   "zone_code": "11",
   "raw": {
-   "no": "158",
+   "no": "159",
    "Obsr_Spot_Code": "769912A001",
    "Obsr_Spot_Nm": "의성군 봉양면",
    "Do_Se_Code": "6",
@@ -3642,7 +3665,7 @@
   "sigungu": "경북 청도군 각북면 삼평리 438",
   "zone_code": "12",
   "raw": {
-   "no": "159",
+   "no": "160",
    "Obsr_Spot_Code": "038303A002",
    "Obsr_Spot_Nm": "청도군 각북면",
    "Do_Se_Code": "6",
@@ -3665,7 +3688,7 @@
   "sigungu": "경상북도 청도군 청화3길 10",
   "zone_code": "12",
   "raw": {
-   "no": "160",
+   "no": "161",
    "Obsr_Spot_Code": "714902A001",
    "Obsr_Spot_Nm": "청도군 화양읍",
    "Do_Se_Code": "6",
@@ -3688,7 +3711,7 @@
   "sigungu": "청도군 이서면 구라리 787",
   "zone_code": "12",
   "raw": {
-   "no": "161",
+   "no": "162",
    "Obsr_Spot_Code": "038315B010",
    "Obsr_Spot_Nm": "청도군 이서면",
    "Do_Se_Code": "6",
@@ -3711,7 +3734,7 @@
   "sigungu": "경상북도 청송군 청송읍 주왕산로 177",
   "zone_code": "5",
   "raw": {
-   "no": "162",
+   "no": "163",
    "Obsr_Spot_Code": "763803A001",
    "Obsr_Spot_Nm": "청송군 청송읍",
    "Do_Se_Code": "6",
@@ -3734,7 +3757,7 @@
   "sigungu": "경상북도 칠곡군 약목면 동덕로 146",
   "zone_code": "11",
   "raw": {
-   "no": "163",
+   "no": "164",
    "Obsr_Spot_Code": "718814A001",
    "Obsr_Spot_Nm": "칠곡군 약목면",
    "Do_Se_Code": "6",
@@ -3757,7 +3780,7 @@
   "sigungu": "경북 포항시 남구 장기면 산서리 758-8",
   "zone_code": "19",
   "raw": {
-   "no": "164",
+   "no": "165",
    "Obsr_Spot_Code": "037947A004",
    "Obsr_Spot_Nm": "포항시 장기면",
    "Do_Se_Code": "6",
@@ -3780,7 +3803,7 @@
   "sigungu": "경북 포항시 북구 기북면 탑정리 721-15",
   "zone_code": "19",
   "raw": {
-   "no": "165",
+   "no": "166",
    "Obsr_Spot_Code": "037524A002",
    "Obsr_Spot_Nm": "포항시 기북면",
    "Do_Se_Code": "6",
@@ -3803,7 +3826,7 @@
   "sigungu": "경상북도 포항시 북구 흥해읍 신흥로 572",
   "zone_code": "19",
   "raw": {
-   "no": "166",
+   "no": "167",
    "Obsr_Spot_Code": "791945A001",
    "Obsr_Spot_Nm": "포항시 북구",
    "Do_Se_Code": "6",
@@ -3826,7 +3849,7 @@
   "sigungu": "영주시 안정면 용산리 657",
   "zone_code": "11",
   "raw": {
-   "no": "167",
+   "no": "168",
    "Obsr_Spot_Code": "036052B006",
    "Obsr_Spot_Nm": "영주시 용산리",
    "Do_Se_Code": "6",
@@ -3849,7 +3872,7 @@
   "sigungu": "경남 진주시 초전동 469",
   "zone_code": "16",
   "raw": {
-   "no": "168",
+   "no": "169",
    "Obsr_Spot_Code": "660985B001",
    "Obsr_Spot_Nm": "진주시 초전동",
    "Do_Se_Code": "7",
@@ -3872,7 +3895,7 @@
   "sigungu": "경상남도 밀양시 산내면 삼양리 1931",
   "zone_code": "12",
   "raw": {
-   "no": "169",
+   "no": "170",
    "Obsr_Spot_Code": "050415C005",
    "Obsr_Spot_Nm": "밀양시 산내면",
    "Do_Se_Code": "7",
@@ -3895,7 +3918,7 @@
   "sigungu": "경상남도 거창군 거창읍 죽동길 138 경상남도농업기술원 사과이용연구소 내",
   "zone_code": "9",
   "raw": {
-   "no": "170",
+   "no": "171",
    "Obsr_Spot_Code": "050124D004",
    "Obsr_Spot_Nm": "거창군 동변리",
    "Do_Se_Code": "7",
@@ -3918,7 +3941,7 @@
   "sigungu": "경남 남해군 이동면 남해대로 2421",
   "zone_code": "16",
   "raw": {
-   "no": "171",
+   "no": "172",
    "Obsr_Spot_Code": "668812F002",
    "Obsr_Spot_Nm": "남해군 이동면",
    "Do_Se_Code": "7",
@@ -3941,7 +3964,7 @@
   "sigungu": "경상남도 김해시 전하로198번길 102  (전하동)",
   "zone_code": "16",
   "raw": {
-   "no": "172",
+   "no": "173",
    "Obsr_Spot_Code": "621100A001",
    "Obsr_Spot_Nm": "김해시 전하동",
    "Do_Se_Code": "7",
@@ -3964,7 +3987,7 @@
   "sigungu": "경북 포항시 북구 죽장면 두마리 476",
   "zone_code": "19",
   "raw": {
-   "no": "173",
+   "no": "174",
    "Obsr_Spot_Code": "037506A003",
    "Obsr_Spot_Nm": "포항시 죽장면",
    "Do_Se_Code": "6",
@@ -3987,7 +4010,7 @@
   "sigungu": "경남 거창군 거창읍 거함대로 3372-60",
   "zone_code": "9",
   "raw": {
-   "no": "174",
+   "no": "175",
    "Obsr_Spot_Code": "670807A001",
    "Obsr_Spot_Nm": "거창군 거창읍",
    "Do_Se_Code": "7",
@@ -4010,7 +4033,7 @@
   "sigungu": "경남 거창군 주상면 남산리 210-1",
   "zone_code": "9",
   "raw": {
-   "no": "175",
+   "no": "176",
    "Obsr_Spot_Code": "050115F027",
    "Obsr_Spot_Nm": "거창군 주상면",
    "Do_Se_Code": "7",
@@ -4033,7 +4056,7 @@
   "sigungu": "경남 사천시 해안관광로 458-19",
   "zone_code": "16",
   "raw": {
-   "no": "176",
+   "no": "177",
    "Obsr_Spot_Code": "052546F018",
    "Obsr_Spot_Nm": "사천시 송포동",
    "Do_Se_Code": "7",
@@ -4056,7 +4079,7 @@
   "sigungu": "경상남도 고성군 고성읍 죽계리 435-230",
   "zone_code": "16",
   "raw": {
-   "no": "177",
+   "no": "178",
    "Obsr_Spot_Code": "638802A001",
    "Obsr_Spot_Nm": "고성군 고성읍",
    "Do_Se_Code": "7",
@@ -4079,7 +4102,7 @@
   "sigungu": "경상남도 밀양시 상남면 상남로 1008-19",
   "zone_code": "12",
   "raw": {
-   "no": "178",
+   "no": "179",
    "Obsr_Spot_Code": "627911A001",
    "Obsr_Spot_Nm": "밀양시 상남면",
    "Do_Se_Code": "7",
@@ -4102,7 +4125,7 @@
   "sigungu": "경상남도 창녕군 대지면 우포2로 1085",
   "zone_code": "12",
   "raw": {
-   "no": "179",
+   "no": "180",
    "Obsr_Spot_Code": "635821A001",
    "Obsr_Spot_Nm": "창녕군 대지면",
    "Do_Se_Code": "7",
@@ -4125,7 +4148,7 @@
   "sigungu": "경남 하동군 화개면 섬진강대로 3665 (하동녹차연구소)",
   "zone_code": "10",
   "raw": {
-   "no": "180",
+   "no": "181",
    "Obsr_Spot_Code": "052304A001",
    "Obsr_Spot_Nm": "하동군 화개면",
    "Do_Se_Code": "7",
@@ -4148,7 +4171,7 @@
   "sigungu": "경남 합천군 용주면 고품리 910-292",
   "zone_code": "9",
   "raw": {
-   "no": "181",
+   "no": "182",
    "Obsr_Spot_Code": "678806A001",
    "Obsr_Spot_Nm": "합천군 용주면",
    "Do_Se_Code": "7",
@@ -4171,7 +4194,7 @@
   "sigungu": "제주특별자치도 제주시 오등동 125",
   "zone_code": "20",
   "raw": {
-   "no": "182",
+   "no": "183",
    "Obsr_Spot_Code": "063240F009",
    "Obsr_Spot_Nm": "제주시 오등동",
    "Do_Se_Code": "8",
@@ -4194,7 +4217,7 @@
   "sigungu": "경남 창원시 의창구 대산면 가술리 31-2",
   "zone_code": "12",
   "raw": {
-   "no": "183",
+   "no": "184",
    "Obsr_Spot_Code": "051394A001",
    "Obsr_Spot_Nm": "창원시 대산면",
    "Do_Se_Code": "7",
@@ -4217,7 +4240,7 @@
   "sigungu": "제주특별자치도 서귀포시 표선면 토산리 723-1",
   "zone_code": "20",
   "raw": {
-   "no": "184",
+   "no": "185",
    "Obsr_Spot_Code": "063626F006",
    "Obsr_Spot_Nm": "서귀포 표선면",
    "Do_Se_Code": "8",
@@ -4240,7 +4263,7 @@
   "sigungu": "제주특별자치도 제주시 구좌읍 덕천리 278-6",
   "zone_code": "20",
   "raw": {
-   "no": "185",
+   "no": "186",
    "Obsr_Spot_Code": "063356F008",
    "Obsr_Spot_Nm": "제주시 구좌읍",
    "Do_Se_Code": "8",
@@ -4263,7 +4286,7 @@
   "sigungu": "제주특별자치도 서귀포시 신효동 548-11",
   "zone_code": "20",
   "raw": {
-   "no": "186",
+   "no": "187",
    "Obsr_Spot_Code": "063605F004",
    "Obsr_Spot_Nm": "서귀포 신효동",
    "Do_Se_Code": "8",
@@ -4286,7 +4309,7 @@
   "sigungu": "제주특별자치도 서귀포시 도순동 234-2",
   "zone_code": "20",
   "raw": {
-   "no": "187",
+   "no": "188",
    "Obsr_Spot_Code": "063541F014",
    "Obsr_Spot_Nm": "서귀포 하원동",
    "Do_Se_Code": "8",
@@ -4309,7 +4332,7 @@
   "sigungu": "제주특별자치도 서귀포시 안덕면 창천리 183",
   "zone_code": "20",
   "raw": {
-   "no": "188",
+   "no": "189",
    "Obsr_Spot_Code": "063532F013",
    "Obsr_Spot_Nm": "서귀포 창천리",
    "Do_Se_Code": "8",
@@ -4332,7 +4355,7 @@
   "sigungu": "제주특별자치도 서귀포시 안덕면 덕수리 2579-1",
   "zone_code": "20",
   "raw": {
-   "no": "189",
+   "no": "190",
    "Obsr_Spot_Code": "063527F012",
    "Obsr_Spot_Nm": "서귀포 덕수리",
    "Do_Se_Code": "8",
@@ -4355,7 +4378,7 @@
   "sigungu": "제주특별자치도 서귀포시 대정읍 무릉리 1485",
   "zone_code": "20",
   "raw": {
-   "no": "190",
+   "no": "191",
    "Obsr_Spot_Code": "063501F011",
    "Obsr_Spot_Nm": "서귀포 대정읍",
    "Do_Se_Code": "8",
@@ -4378,7 +4401,7 @@
   "sigungu": "제주특별자치도 제주시 한림읍 금악리 2159-2",
   "zone_code": "20",
   "raw": {
-   "no": "191",
+   "no": "192",
    "Obsr_Spot_Code": "063190F010",
    "Obsr_Spot_Nm": "제주시 금악리",
    "Do_Se_Code": "8",
@@ -4401,7 +4424,7 @@
   "sigungu": "제주특별자치도 제주시 애월읍 신엄리 1818-1",
   "zone_code": "20",
   "raw": {
-   "no": "192",
+   "no": "193",
    "Obsr_Spot_Code": "063048F003",
    "Obsr_Spot_Nm": "제주시 신엄리",
    "Do_Se_Code": "8",
@@ -4424,7 +4447,7 @@
   "sigungu": "제주특별자치도 서귀포시 남원읍 하례리 1318",
   "zone_code": "20",
   "raw": {
-   "no": "193",
+   "no": "194",
    "Obsr_Spot_Code": "063607F015",
    "Obsr_Spot_Nm": "서귀포 남원읍",
    "Do_Se_Code": "8",
@@ -4447,7 +4470,7 @@
   "sigungu": "제주특별자치도 서귀포시 남원읍 신흥리 1437-12",
   "zone_code": "20",
   "raw": {
-   "no": "194",
+   "no": "195",
    "Obsr_Spot_Code": "063616F005",
    "Obsr_Spot_Nm": "서귀포 신흥리",
    "Do_Se_Code": "8",
@@ -4470,7 +4493,7 @@
   "sigungu": "제주특별자치도 서귀포시 성산읍 서성일로 1168번길 108-19",
   "zone_code": "20",
   "raw": {
-   "no": "195",
+   "no": "196",
    "Obsr_Spot_Code": "063641F007",
    "Obsr_Spot_Nm": "서귀포 성산읍",
    "Do_Se_Code": "8",
@@ -4493,7 +4516,7 @@
   "sigungu": "경남 하동군 적량면 동산리 1830-2",
   "zone_code": "9",
   "raw": {
-   "no": "196",
+   "no": "197",
    "Obsr_Spot_Code": "667831A001",
    "Obsr_Spot_Nm": "하동군 적량면",
    "Do_Se_Code": "7",
@@ -4516,7 +4539,7 @@
   "sigungu": "경남 사천시 용현면 신복리 500번지",
   "zone_code": "16",
   "raw": {
-   "no": "197",
+   "no": "198",
    "Obsr_Spot_Code": "664951A001",
    "Obsr_Spot_Nm": "사천시 용현면",
    "Do_Se_Code": "7",
@@ -4539,7 +4562,7 @@
   "sigungu": "제주시 구좌읍 세화리 1703-29, 동부농업기술센터 실증포",
   "zone_code": "20",
   "raw": {
-   "no": "198",
+   "no": "199",
    "Obsr_Spot_Code": "063352B012",
    "Obsr_Spot_Nm": "제주시 세화리",
    "Do_Se_Code": "8",
@@ -4562,7 +4585,7 @@
   "sigungu": "제주시 서귀포 남원읍 하례리 1591-14",
   "zone_code": "20",
   "raw": {
-   "no": "199",
+   "no": "200",
    "Obsr_Spot_Code": "699946A001",
    "Obsr_Spot_Nm": "서귀포 하례리",
    "Do_Se_Code": "8",
@@ -4585,7 +4608,7 @@
   "sigungu": "제주특별자치도 제주시 월림7길 90",
   "zone_code": "20",
   "raw": {
-   "no": "200",
+   "no": "201",
    "Obsr_Spot_Code": "695923A001",
    "Obsr_Spot_Nm": "제주시 한림읍",
    "Do_Se_Code": "8",
@@ -4608,7 +4631,7 @@
   "sigungu": "서울특별시 서초구 헌인릉1길 83-9  (내곡동)",
   "zone_code": "13",
   "raw": {
-   "no": "201",
+   "no": "202",
    "Obsr_Spot_Code": "137180A001",
    "Obsr_Spot_Nm": "서울시 서초구",
    "Do_Se_Code": "9",
@@ -4631,7 +4654,7 @@
   "sigungu": "인천광역시 옹진군 백령면 진촌리 2359-4",
   "zone_code": "13",
   "raw": {
-   "no": "202",
+   "no": "203",
    "Obsr_Spot_Code": "409911A001",
    "Obsr_Spot_Nm": "옹진군 백령면",
    "Do_Se_Code": "12",
@@ -4654,7 +4677,7 @@
   "sigungu": "울산광역시 울주군 서생면 위양리 725-1",
   "zone_code": "19",
   "raw": {
-   "no": "203",
+   "no": "204",
    "Obsr_Spot_Code": "045012F021",
    "Obsr_Spot_Nm": "울주군 서생면",
    "Do_Se_Code": "15",
@@ -4677,7 +4700,7 @@
   "sigungu": "인천광역시 옹진군 영흥면 영흥남로435번길 29",
   "zone_code": "13",
   "raw": {
-   "no": "204",
+   "no": "205",
    "Obsr_Spot_Code": "409871A001",
    "Obsr_Spot_Nm": "옹진군 영흥면",
    "Do_Se_Code": "12",
@@ -4700,7 +4723,7 @@
   "sigungu": "경남 부산시 강서구 대저1동 2038",
   "zone_code": "16",
   "raw": {
-   "no": "205",
+   "no": "206",
    "Obsr_Spot_Code": "618803A001",
    "Obsr_Spot_Nm": "부산시 강서구",
    "Do_Se_Code": "10",
@@ -4723,7 +4746,7 @@
   "sigungu": "울산광역시 울주군 청량면 청량천변로 211",
   "zone_code": "19",
   "raw": {
-   "no": "206",
+   "no": "207",
    "Obsr_Spot_Code": "689861A001",
    "Obsr_Spot_Nm": "울주군 청량읍",
    "Do_Se_Code": "15",
