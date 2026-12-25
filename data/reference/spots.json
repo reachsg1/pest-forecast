@@ -4117,29 +4117,6 @@
   }
  },
  {
-  "spot_code": "635821A001",
-  "name": "창녕군 대지면",
-  "lat": 35.551390456449,
-  "lon": 128.4766829504957,
-  "altitude": 36.0,
-  "sigungu": "경상남도 창녕군 대지면 우포2로 1085",
-  "zone_code": "12",
-  "raw": {
-   "no": "180",
-   "Obsr_Spot_Code": "635821A001",
-   "Obsr_Spot_Nm": "창녕군 대지면",
-   "Do_Se_Code": "7",
-   "Mgc_Code": "114",
-   "Clmt_Zone_Code": "12",
-   "Comm_Mthd_Code": "1",
-   "Instl_La": "35.5513904564490",
-   "Instl_Lo": "128.4766829504957",
-   "Instl_Al": "36.0",
-   "Instl_Adres": "경상남도 창녕군 대지면 우포2로 1085",
-   "Obsr_Begin_Datetm": "2014-06-10"
-  }
- },
- {
   "spot_code": "052304A001",
   "name": "하동군 화개면",
   "lat": 35.1625,
@@ -4148,7 +4125,7 @@
   "sigungu": "경남 하동군 화개면 섬진강대로 3665 (하동녹차연구소)",
   "zone_code": "10",
   "raw": {
-   "no": "181",
+   "no": "180",
    "Obsr_Spot_Code": "052304A001",
    "Obsr_Spot_Nm": "하동군 화개면",
    "Do_Se_Code": "7",
@@ -4171,7 +4148,7 @@
   "sigungu": "경남 합천군 용주면 고품리 910-292",
   "zone_code": "9",
   "raw": {
-   "no": "182",
+   "no": "181",
    "Obsr_Spot_Code": "678806A001",
    "Obsr_Spot_Nm": "합천군 용주면",
    "Do_Se_Code": "7",
@@ -4194,7 +4171,7 @@
   "sigungu": "제주특별자치도 제주시 오등동 125",
   "zone_code": "20",
   "raw": {
-   "no": "183",
+   "no": "182",
    "Obsr_Spot_Code": "063240F009",
    "Obsr_Spot_Nm": "제주시 오등동",
    "Do_Se_Code": "8",
@@ -4217,7 +4194,7 @@
   "sigungu": "경남 창원시 의창구 대산면 가술리 31-2",
   "zone_code": "12",
   "raw": {
-   "no": "184",
+   "no": "183",
    "Obsr_Spot_Code": "051394A001",
    "Obsr_Spot_Nm": "창원시 대산면",
    "Do_Se_Code": "7",
@@ -4240,7 +4217,7 @@
   "sigungu": "제주특별자치도 서귀포시 표선면 토산리 723-1",
   "zone_code": "20",
   "raw": {
-   "no": "185",
+   "no": "184",
    "Obsr_Spot_Code": "063626F006",
    "Obsr_Spot_Nm": "서귀포 표선면",
    "Do_Se_Code": "8",
@@ -4263,7 +4240,7 @@
   "sigungu": "제주특별자치도 제주시 구좌읍 덕천리 278-6",
   "zone_code": "20",
   "raw": {
-   "no": "186",
+   "no": "185",
    "Obsr_Spot_Code": "063356F008",
    "Obsr_Spot_Nm": "제주시 구좌읍",
    "Do_Se_Code": "8",
@@ -4286,7 +4263,7 @@
   "sigungu": "제주특별자치도 서귀포시 신효동 548-11",
   "zone_code": "20",
   "raw": {
-   "no": "187",
+   "no": "186",
    "Obsr_Spot_Code": "063605F004",
    "Obsr_Spot_Nm": "서귀포 신효동",
    "Do_Se_Code": "8",
@@ -4309,7 +4286,7 @@
   "sigungu": "제주특별자치도 서귀포시 도순동 234-2",
   "zone_code": "20",
   "raw": {
-   "no": "188",
+   "no": "187",
    "Obsr_Spot_Code": "063541F014",
    "Obsr_Spot_Nm": "서귀포 하원동",
    "Do_Se_Code": "8",
@@ -4332,7 +4309,7 @@
   "sigungu": "제주특별자치도 서귀포시 안덕면 창천리 183",
   "zone_code": "20",
   "raw": {
-   "no": "189",
+   "no": "188",
    "Obsr_Spot_Code": "063532F013",
    "Obsr_Spot_Nm": "서귀포 창천리",
    "Do_Se_Code": "8",
@@ -4355,7 +4332,7 @@
   "sigungu": "제주특별자치도 서귀포시 안덕면 덕수리 2579-1",
   "zone_code": "20",
   "raw": {
-   "no": "190",
+   "no": "189",
    "Obsr_Spot_Code": "063527F012",
    "Obsr_Spot_Nm": "서귀포 덕수리",
    "Do_Se_Code": "8",
@@ -4378,7 +4355,7 @@
   "sigungu": "제주특별자치도 서귀포시 대정읍 무릉리 1485",
   "zone_code": "20",
   "raw": {
-   "no": "191",
+   "no": "190",
    "Obsr_Spot_Code": "063501F011",
    "Obsr_Spot_Nm": "서귀포 대정읍",
    "Do_Se_Code": "8",
@@ -4401,7 +4378,7 @@
   "sigungu": "제주특별자치도 제주시 한림읍 금악리 2159-2",
   "zone_code": "20",
   "raw": {
-   "no": "192",
+   "no": "191",
    "Obsr_Spot_Code": "063190F010",
    "Obsr_Spot_Nm": "제주시 금악리",
    "Do_Se_Code": "8",
@@ -4424,7 +4401,7 @@
   "sigungu": "제주특별자치도 제주시 애월읍 신엄리 1818-1",
   "zone_code": "20",
   "raw": {
-   "no": "193",
+   "no": "192",
    "Obsr_Spot_Code": "063048F003",
    "Obsr_Spot_Nm": "제주시 신엄리",
    "Do_Se_Code": "8",
@@ -4447,7 +4424,7 @@
   "sigungu": "제주특별자치도 서귀포시 남원읍 하례리 1318",
   "zone_code": "20",
   "raw": {
-   "no": "194",
+   "no": "193",
    "Obsr_Spot_Code": "063607F015",
    "Obsr_Spot_Nm": "서귀포 남원읍",
    "Do_Se_Code": "8",
@@ -4470,7 +4447,7 @@
   "sigungu": "제주특별자치도 서귀포시 남원읍 신흥리 1437-12",
   "zone_code": "20",
   "raw": {
-   "no": "195",
+   "no": "194",
    "Obsr_Spot_Code": "063616F005",
    "Obsr_Spot_Nm": "서귀포 신흥리",
    "Do_Se_Code": "8",
@@ -4493,7 +4470,7 @@
   "sigungu": "제주특별자치도 서귀포시 성산읍 서성일로 1168번길 108-19",
   "zone_code": "20",
   "raw": {
-   "no": "196",
+   "no": "195",
    "Obsr_Spot_Code": "063641F007",
    "Obsr_Spot_Nm": "서귀포 성산읍",
    "Do_Se_Code": "8",
@@ -4516,7 +4493,7 @@
   "sigungu": "경남 하동군 적량면 동산리 1830-2",
   "zone_code": "9",
   "raw": {
-   "no": "197",
+   "no": "196",
    "Obsr_Spot_Code": "667831A001",
    "Obsr_Spot_Nm": "하동군 적량면",
    "Do_Se_Code": "7",
@@ -4539,7 +4516,7 @@
   "sigungu": "경남 사천시 용현면 신복리 500번지",
   "zone_code": "16",
   "raw": {
-   "no": "198",
+   "no": "197",
    "Obsr_Spot_Code": "664951A001",
    "Obsr_Spot_Nm": "사천시 용현면",
    "Do_Se_Code": "7",
@@ -4551,6 +4528,29 @@
    "Instl_Al": "188.0",
    "Instl_Adres": "경남 사천시 용현면 신복리 500번지",
    "Obsr_Begin_Datetm": "2012-07-04"
+  }
+ },
+ {
+  "spot_code": "635821A001",
+  "name": "창녕군 대지면",
+  "lat": 35.55083307254,
+  "lon": 128.477123478517,
+  "altitude": 36.0,
+  "sigungu": "경상남도 창녕군 대지면 효정리 297",
+  "zone_code": "12",
+  "raw": {
+   "no": "198",
+   "Obsr_Spot_Code": "635821A001",
+   "Obsr_Spot_Nm": "창녕군 대지면",
+   "Do_Se_Code": "7",
+   "Mgc_Code": "114",
+   "Clmt_Zone_Code": "12",
+   "Comm_Mthd_Code": "1",
+   "Instl_La": "35.5508330725400",
+   "Instl_Lo": "128.4771234785170",
+   "Instl_Al": "36.0",
+   "Instl_Adres": "경상남도 창녕군 대지면 효정리 297",
+   "Obsr_Begin_Datetm": "2014-06-10"
   }
  },
  {
